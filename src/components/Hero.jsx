@@ -1,4 +1,5 @@
-import { asset, href } from '../router.js';
+import { asset } from '../router.js';
+import Button from './ui/Button.jsx';
 
 // The supplied hero artwork, shown as-is (2:1) — never cropped.
 export default function Hero() {
@@ -19,9 +20,10 @@ export default function Hero() {
           fetchpriority="high"
         />
       </picture>
-        <a href={href('/products')} className="btn btn--primary hero-cta" lang="en" dir="ltr">
+        {/* documented variant: fixed 125px CTA over imagery */}
+        <Button to="/products" size="sm" className="hero-cta" lang="en" dir="ltr">
           EXPLORE
-        </a>
+        </Button>
       </div>
     </section>
   );

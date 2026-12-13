@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import PageHeader from './PageHeader.jsx';
 import ProductCard from '../components/ProductCard.jsx';
+import Chip from '../components/ui/Chip.jsx';
+import EmptyState from '../components/ui/EmptyState.jsx';
 import { products, difficultyLabel } from '../data/products.js';
 
 const FILTERS = [0, 1, 2, 3];
+const countFor = (f) => (f ? products.filter((p) => p.difficulty === f).length : products.length);
 
 export default function Products({ query = '' }) {
   // ?level=1|2|3 preselects a difficulty (used by the home page category cards)
@@ -16,24 +19,21 @@ export default function Products({ query = '' }) {
       <section className="container">
         <div className="filters" role="group" aria-label="סינון לפי רמת קושי">
           {FILTERS.map((f) => (
-            <button
-              key={f}
-              className={`chip ${level === f ? 'is-active' : ''}`}
-              aria-pressed={level === f}
-              onClick={() => setLevel(f)}
-            >
+            <Chip key={f} active={level === f} count={countFor(f)} onClick={() => setLevel(f)}>
               {f ? difficultyLabel[f] : 'הכול'}
-            </button>
+            </Chip>
           ))}
         </div>
         {list.length ? (
           <div className="product-grid">
             {list.map((p) => (
-              <ProductCard key={p.id} product={p} showPrice />
+              <ProductCard key={p.id} product={p} />
             ))}
           </div>
         ) : (
-          <p className="empty-inline">אין כרגע מודלים ברמה הזו — בקרוב יתווספו.</p>
+          <EmptyState title="עוד אין מודלים ברמה הזו" action={{ label: 'לכל המודלים', onClick: () => setLevel(0) }}>
+            מודלים חדשים מתווספים כל הזמן — בינתיים אפשר להתחיל מאחד הקיימים.
+          </EmptyState>
         )}
       </section>
     </>

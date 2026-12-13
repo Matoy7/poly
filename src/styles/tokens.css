@@ -1,59 +1,161 @@
-/* POLY design tokens — single source of truth */
+/* ═══════════════════════════════════════════════════════════════
+   POLY design tokens — the single source of truth.
+   Components reference SEMANTIC tokens only (--color-*, --text-*,
+   --space-*, --radius-*, --shadow-*). Palette primitives exist only
+   to define the semantics below.
+   ═══════════════════════════════════════════════════════════════ */
 :root {
-  /* Color */
-  --c-bg: #fbf5ef;
-  --c-teal-dark: #073b3e;
-  --c-teal: #087f80;
-  --c-orange: #ff7417;
-  --c-mint: #a9d8d4;
-  --c-white: #ffffff;
-  --c-text-2: #606568;
+  /* ── Palette primitives (brand) ───────────────────────────── */
+  --teal-900: #073b3e; /* deep teal — text, inverse surfaces */
+  --teal-700: #076f70; /* AA-safe teal for text links on cream */
+  --teal-600: #087f80; /* primary brand teal (hero, product backdrops) */
+  --mint-200: #a9d8d4;
+  --orange-500: #ff7417; /* brand accent (logo, CTAs) */
+  --orange-600: #ec6409; /* hover */
+  --orange-700: #b84e06; /* AA-safe orange for small text (4.7:1 on cream) */
+  --cream-50: #fbf5ef; /* page background */
+  --cream-100: #f7efe8; /* raised neutral surface */
+  --sand-200: #e4dcd4; /* inactive indicators, disabled fills */
+  --grey-600: #606568;
+  --grey-400: #8c9194;
+  --red-700: #b3261e;
+  --white: #ffffff;
 
-  --c-line: rgba(7, 59, 62, 0.12);
-  --c-surface: #f7efe8; /* panel tone, a step down from the page cream */
-  --c-orange-hover: #ec6409;
+  /* ── Color: semantic ──────────────────────────────────────── */
+  --color-bg: var(--cream-50);
+  --color-surface: var(--white); /* cards, inputs */
+  --color-surface-alt: var(--cream-100); /* panels, steps block */
+  --color-surface-inverse: var(--teal-900); /* footer */
+  --color-media: var(--teal-600); /* image placeholder / loading backdrop */
 
-  /* Type */
-  --font: 'Rubik', 'Heebo', 'Assistant', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  --fs-xs: 0.8125rem;
-  --fs-sm: 0.9375rem;
-  --fs-base: 1rem;
-  --fs-md: 1.125rem;
-  --fs-lg: 1.25rem;
-  --fs-xl: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
-  --fs-2xl: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
-  --fw-regular: 400;
-  --fw-medium: 500;
-  --fw-bold: 700;
-  --fw-black: 800;
+  --color-brand: var(--teal-600); /* primary */
+  --color-brand-strong: var(--teal-900);
+  --color-secondary: var(--mint-200);
+  --color-accent: var(--orange-500); /* CTAs and key accents only */
+  --color-accent-hover: var(--orange-600);
+  --color-accent-text: var(--orange-700); /* orange used as small text */
 
-  /* Space */
-  --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 12px;
-  --s-4: 16px;
-  --s-5: 24px;
-  --s-6: 32px;
-  --s-7: 48px;
-  --s-8: 64px;
-  --s-9: 96px;
-  --section: clamp(48px, 5.5vw, 80px);
+  --color-text: var(--teal-900);
+  --color-text-secondary: var(--grey-600); /* 5.4:1 on cream */
+  --color-text-muted: var(--grey-600); /* captions — kept AA, same as secondary */
+  --color-text-disabled: var(--grey-400);
+  --color-text-on-accent: var(--white);
+  --color-text-inverse: var(--cream-50);
+  --color-text-inverse-secondary: rgb(251 245 239 / 0.82);
+  --color-text-inverse-muted: rgb(251 245 239 / 0.7);
+  --color-link: var(--teal-700);
 
-  /* Shape */
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 24px;
-  --r-pill: 999px;
+  --color-border: rgb(7 59 62 / 0.12); /* dividers, card/input outlines */
+  --color-border-strong: rgb(7 59 62 / 0.28); /* hover outlines */
+  --color-border-focus: var(--teal-600);
+  --color-border-inverse: rgb(251 245 239 / 0.2);
 
-  /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(7, 59, 62, 0.06), 0 2px 8px rgba(7, 59, 62, 0.05);
-  --shadow-md: 0 2px 4px rgba(7, 59, 62, 0.05), 0 10px 28px rgba(7, 59, 62, 0.09);
-  --shadow-lg: 0 24px 60px rgba(7, 59, 62, 0.22);
+  --color-hover: rgb(7 59 62 / 0.06); /* tint behind hovered neutral controls */
+  --color-active: rgb(7 59 62 / 0.1);
+  --color-disabled: var(--sand-200);
+  --color-overlay: rgb(7 59 62 / 0.42);
+  --color-overlay-light: rgb(7 59 62 / 0.3);
+  --color-header: rgb(251 245 239 / 0.92);
+  --color-focus-ring: var(--orange-500);
 
-  /* Layout */
+  --color-success: var(--teal-600);
+  --color-warning: var(--orange-700);
+  --color-error: var(--red-700);
+  --color-indicator-on: var(--orange-500); /* difficulty dots */
+  --color-indicator-off: var(--sand-200);
+
+  /* ── Typography ───────────────────────────────────────────── */
+  --font-sans: 'Rubik', 'Heebo', 'Assistant', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  --text-caption: 0.75rem; /* 12 — badges, captions */
+  --text-sm: 0.875rem; /* 14 — secondary text, meta */
+  --text-body: 1rem; /* 16 — body, nav, controls */
+  --text-body-lg: 1.125rem; /* 18 — product titles, large body */
+  --text-title: 1.25rem; /* 20 — large card titles, dialog titles */
+  --text-h4: 1.375rem; /* 22 — step labels */
+  --text-lead: clamp(1rem, 0.9rem + 0.4vw, 1.25rem); /* 16→20 — intro subtitle */
+  --text-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); /* 20→24 */
+  --text-h2: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem); /* 22→28 — section headings */
+  --text-h2-feature: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem); /* 26→36 — feature block heading */
+  --text-h1: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem); /* 28→40 — page titles */
+  --text-display: clamp(1.875rem, 1.2rem + 2.2vw, 3rem); /* 30→48 — home title */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.2; /* headings */
+  --leading-snug: 1.4; /* labels, UI */
+  --leading-body: 1.6; /* paragraphs */
+  --tracking-heading: -0.01em;
+  --tracking-caps: 0.14em; /* Latin uppercase labels (EXPLORE) */
+
+  /* ── Spacing: 8-point grid (4px only for optical adjustments) ── */
+  --space-0-5: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --section-space: clamp(48px, 6vw, 80px);
+
+  /* ── Radius ───────────────────────────────────────────────── */
+  --radius-sm: 8px; /* inputs, thumbnails, focus ring */
+  --radius-md: 16px; /* cards */
+  --radius-lg: 24px; /* hero, panels, dialogs, large media */
+  --radius-pill: 999px; /* buttons, chips, badges */
+  --radius-card: var(--radius-md);
+  --radius-button: var(--radius-pill);
+  --radius-input: var(--radius-sm);
+
+  /* ── Borders ──────────────────────────────────────────────── */
+  --border-width: 1px;
+  --border-width-control: 1.5px; /* outlined buttons, inputs, chips */
+
+  /* ── Elevation ────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgb(7 59 62 / 0.06), 0 2px 8px rgb(7 59 62 / 0.05); /* resting cards */
+  --shadow-md: 0 2px 4px rgb(7 59 62 / 0.05), 0 10px 28px rgb(7 59 62 / 0.09); /* hover, menus */
+  --shadow-lg: 0 24px 64px rgb(7 59 62 / 0.22); /* dialogs, drawer, toast */
+  --shadow-cta: 0 8px 16px rgb(7 59 62 / 0.28); /* CTA placed on imagery */
+
+  /* ── Sizing ───────────────────────────────────────────────── */
+  --control-sm: 40px;
+  --control-md: 48px;
+  --control-lg: 56px;
+  --touch-min: 44px; /* minimum interactive hit area */
+  --icon-sm: 16px;
+  --icon-md: 24px;
+
   --container: 1140px;
   --gutter: clamp(16px, 3vw, 32px);
   --header-h: 72px;
 
+  /* ── Media ratios ─────────────────────────────────────────── */
+  --ratio-card: 231 / 206; /* every product / category card image */
+  --ratio-square: 1 / 1; /* product detail, thumbnails */
+
+  /* ── Motion & layers ──────────────────────────────────────── */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 0.2s;
+  --duration-base: 0.3s;
+  --z-header: 40;
+  --z-nav: 41;
+  --z-overlay: 60;
+  --z-toast: 70;
+  --z-skip: 100;
+
+  /* Breakpoints (media queries can't read custom properties; keep in sync):
+     ≤1024px tablet · ≤860px compact nav · ≤600px mobile */
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-h: 64px;
+  }
 }

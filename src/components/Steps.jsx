@@ -11,7 +11,7 @@ export const STEPS = [
 export default function Steps({ title = 'רק 5 שלבים', detailed = false, headingLevel = 2 }) {
   const H = `h${headingLevel}`;
   return (
-    <section className={`steps container ${detailed ? 'steps--detailed' : ''}`} aria-labelledby="steps-title">
+    <section className={`section steps container ${detailed ? 'steps--detailed' : ''}`} aria-labelledby="steps-title">
       <div className="steps-panel">
         <H id="steps-title" className="steps-tab">
           {title}

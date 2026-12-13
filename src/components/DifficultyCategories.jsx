@@ -1,4 +1,5 @@
 import ProductCard from './ProductCard.jsx';
+import SectionHeader from './ui/SectionHeader.jsx';
 import { navigate } from '../router.js';
 
 // Order in the DOM follows reading order (RTL): beginners on the right, advanced on the left.
@@ -28,18 +29,15 @@ const CATEGORIES = [
 
 export default function DifficultyCategories() {
   return (
-    <section className="featured levels container" aria-labelledby="levels-title">
-      <div className="section-head">
-        <h2 id="levels-title" className="section-title">
-          דגמים לפי רמת קושי
-        </h2>
-      </div>
-      <div className="product-grid product-grid--3">
+    <section className="section container" aria-labelledby="levels-title">
+      <SectionHeader id="levels-title" title="דגמים לפי רמת קושי" />
+      <div className="product-grid product-grid--3 product-grid--stack-sm">
         {CATEGORIES.map((c) => {
           const to = `/products?level=${c.level}`;
           return (
             <ProductCard
               key={c.level}
+              variant="category"
               product={{ ...c, id: `level-${c.level}`, difficulty: c.level }}
               to={to}
               description={c.description}

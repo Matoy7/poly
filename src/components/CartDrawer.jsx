@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import Panel from './Panel.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { formatPrice } from '../data/products.js';
 import { ProductImage } from './ProductCard.jsx';
-import { MinusIcon, PlusIcon, TrashIcon } from './Icons.jsx';
+import { DownloadIcon, TrashIcon } from './Icons.jsx';
 import { href } from '../router.js';
+import Button, { IconButton } from './ui/Button.jsx';
+import Price from './ui/Price.jsx';
+import QuantitySelector from './ui/QuantitySelector.jsx';
+import EmptyState from './ui/EmptyState.jsx';
 
 export default function CartDrawer() {
   const { open, setOpen, lines, total, count, setQty, remove, clear } = useCart();
@@ -25,61 +28,52 @@ export default function CartDrawer() {
       onClose={close}
       title={`עגלת קניות${count ? ` (${count})` : ''}`}
       footer={
-        lines.length > 0 && (
+        lines.length > 0 &&
+        !done && (
           <>
             <div className="cart-total">
               <span>סה״כ</span>
-              <strong>{formatPrice(total)}</strong>
+              <Price value={total} size="lg" />
             </div>
-            <button className="btn btn--primary btn--block" onClick={checkout}>
+            <Button block onClick={checkout}>
               מעבר לתשלום
-            </button>
-            <p className="fine">קבצי PDF להורדה מיידית לאחר התשלום.</p>
+            </Button>
+            <p className="caption with-icon">
+              <DownloadIcon size={16} /> קבצי PDF להורדה מיידית לאחר התשלום
+            </p>
           </>
         )
       }
     >
       {done ? (
-        <div className="empty-state">
-          <p className="empty-title">תודה! ההזמנה התקבלה</p>
-          <p>קישורי ההורדה יישלחו לכתובת המייל שלכם.</p>
-          <a href={href('/products')} className="btn btn--outline" onClick={close}>
-            להמשך קנייה
-          </a>
-        </div>
+        <EmptyState title="תודה! ההזמנה התקבלה" action={{ label: 'להמשך קנייה', to: '/products', onClick: close }}>
+          קישורי ההורדה יישלחו לכתובת המייל שלכם.
+        </EmptyState>
       ) : lines.length === 0 ? (
-        <div className="empty-state">
-          <p className="empty-title">העגלה ריקה</p>
-          <p>עוד לא בחרתם מודל? יש לנו כמה שמחכים לכם.</p>
-          <a href={href('/products')} className="btn btn--outline" onClick={close}>
-            לכל המוצרים
-          </a>
-        </div>
+        <EmptyState title="העגלה ריקה" action={{ label: 'לכל המוצרים', to: '/products', onClick: close }}>
+          עוד לא בחרתם מודל? יש לנו כמה שמחכים לכם.
+        </EmptyState>
       ) : (
         <ul className="cart-lines">
           {lines.map(({ product, qty }) => (
             <li key={product.id} className="cart-line">
-              <a href={href(`/product/${product.id}`)} onClick={close} className="cart-thumb">
+              <a href={href(`/product/${product.id}`)} onClick={close} className="thumb">
                 <ProductImage product={product} />
               </a>
               <div className="cart-info">
                 <a href={href(`/product/${product.id}`)} onClick={close} className="cart-name">
                   {product.name}
                 </a>
-                <span className="cart-price">{formatPrice(product.price * qty)}</span>
-                <div className="qty" role="group" aria-label={`כמות ${product.name}`}>
-                  <button aria-label="הוספת יחידה" onClick={() => setQty(product.id, qty + 1)}>
-                    <PlusIcon size={16} />
-                  </button>
-                  <span aria-live="polite">{qty}</span>
-                  <button aria-label="הפחתת יחידה" onClick={() => setQty(product.id, qty - 1)}>
-                    <MinusIcon size={16} />
-                  </button>
-                </div>
+                <Price value={product.price * qty} size="sm" />
+                <QuantitySelector
+                  value={qty}
+                  label={`כמות ${product.name}`}
+                  onChange={(n) => setQty(product.id, n)}
+                />
               </div>
-              <button className="icon-btn" aria-label={`הסרת ${product.name}`} onClick={() => remove(product.id)}>
+              <IconButton label={`הסרת ${product.name}`} onClick={() => remove(product.id)}>
                 <TrashIcon size={20} />
-              </button>
+              </IconButton>
             </li>
           ))}
         </ul>

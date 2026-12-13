@@ -1,0 +1,206 @@
+/* ═══════════════════════════════════════════════════════════════
+   Page patterns — page header, product detail, listings, prose.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ───────── Page header (inner pages) ───────── */
+.page-header {
+  padding-block: var(--space-8) var(--space-6);
+  text-align: center;
+}
+.page-header h1 {
+  font-size: var(--text-h1);
+}
+.page-sub {
+  margin-top: var(--space-1);
+  font-size: var(--text-body-lg);
+  color: var(--color-text-secondary);
+}
+.eyebrow {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-accent-text);
+}
+
+/* ───────── Listing filters ───────── */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+/* ───────── Breadcrumbs ───────── */
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+}
+.crumbs a:hover {
+  color: var(--color-link);
+}
+
+/* ───────── Product detail ───────── */
+.product-detail {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(var(--space-4), 5vw, var(--space-8));
+  align-items: start;
+}
+.detail-media {
+  position: relative;
+}
+.detail-media img {
+  width: 100%;
+  aspect-ratio: var(--ratio-square);
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--color-media);
+  box-shadow: var(--shadow-md);
+}
+.detail-info {
+  display: grid;
+  justify-items: start;
+}
+.detail-info h1 {
+  font-size: var(--text-h1);
+}
+.detail-info .eyebrow {
+  justify-self: start;
+}
+.detail-info > .price {
+  margin-top: var(--space-1);
+}
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-success);
+}
+.detail-desc {
+  margin-top: var(--space-2);
+  max-width: 48ch;
+  font-size: var(--text-body-lg);
+  color: var(--color-text-secondary);
+}
+.specs {
+  width: 100%;
+  margin: var(--space-4) 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2) var(--space-3);
+}
+.specs div {
+  padding-top: var(--space-2);
+  border-top: var(--border-width) solid var(--color-border);
+}
+.specs dt {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+.specs dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-0-5) 0 0;
+  font-weight: var(--weight-medium);
+}
+.detail-info > .caption {
+  margin-top: var(--space-2);
+}
+
+/* ───────── Prose (content pages) ───────── */
+.prose-block {
+  max-width: 760px;
+}
+.prose-block p {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-secondary);
+}
+.prose-block a:not(.btn) {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tick-list {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.tick-list li {
+  position: relative;
+  padding-inline-start: var(--space-3);
+}
+.tick-list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55em;
+  width: 12px;
+  height: 12px;
+  background: var(--color-accent);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+details {
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--control-lg);
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--text-body-lg);
+  font-weight: var(--weight-bold);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '+';
+  font-size: var(--text-h3);
+  line-height: 1;
+  color: var(--color-accent-text);
+}
+details[open] summary::after {
+  content: '–';
+}
+details p {
+  margin-top: 0;
+}
+
+/* ═════════ Responsive ═════════ */
+@media (max-width: 860px) {
+  .product-detail {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .specs {
+    grid-template-columns: 1fr;
+  }
+  .panel-layer--dialog {
+    padding-top: var(--space-2);
+  }
+}

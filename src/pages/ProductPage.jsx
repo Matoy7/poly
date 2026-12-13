@@ -1,9 +1,13 @@
-import { findProduct, formatPrice, products, difficultyLabel } from '../data/products.js';
-import { Difficulty, ProductImage } from '../components/ProductCard.jsx';
-import ProductCard from '../components/ProductCard.jsx';
+import { findProduct, products, difficultyLabel } from '../data/products.js';
+import ProductCard, { ProductImage } from '../components/ProductCard.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { href } from '../router.js';
 import { ChevronIcon, DownloadIcon } from '../components/Icons.jsx';
+import Button from '../components/ui/Button.jsx';
+import Badge from '../components/ui/Badge.jsx';
+import Price from '../components/ui/Price.jsx';
+import Difficulty from '../components/ui/Difficulty.jsx';
+import SectionHeader from '../components/ui/SectionHeader.jsx';
 import NotFound from './NotFound.jsx';
 
 export default function ProductPage({ id }) {
@@ -24,20 +28,23 @@ export default function ProductPage({ id }) {
       <section className="container product-detail">
         <div className="detail-media">
           <ProductImage product={product} eager />
-          {product.badge && <span className={`badge badge--${product.badge.tone}`}>{product.badge.label}</span>}
+          {product.badge && <Badge tone={product.badge.tone}>{product.badge.label}</Badge>}
         </div>
         <div className="detail-info">
           <p className="eyebrow" lang="en" dir="ltr">
             {product.nameEn}
           </p>
           <h1>{product.name}</h1>
-          <p className="detail-price">{formatPrice(product.price)}</p>
+          <Price value={product.price} compareAt={product.compareAt} size="lg" />
+          <p className="availability">
+            <span className="status-dot" aria-hidden="true" /> זמין להורדה מיידית
+          </p>
           <p className="detail-desc">{product.description}</p>
           <dl className="specs">
             <div>
               <dt>רמת קושי</dt>
               <dd>
-                <Difficulty level={product.difficulty} /> {difficultyLabel[product.difficulty]}
+                <Difficulty level={product.difficulty} size="md" showLabel={false} /> {difficultyLabel[product.difficulty]}
               </dd>
             </div>
             <div>
@@ -53,23 +60,19 @@ export default function ProductPage({ id }) {
               <dd>PDF להדפסה ב-A4</dd>
             </div>
           </dl>
-          <button className="btn btn--primary btn--lg" onClick={() => add(product.id)}>
+          <Button size="lg" onClick={() => add(product.id)}>
             הוספה לעגלה
-          </button>
-          <p className="fine with-icon">
-            <DownloadIcon size={18} /> הורדה מיידית לאחר התשלום
+          </Button>
+          <p className="caption with-icon">
+            <DownloadIcon size={16} /> קובץ PDF נשלח מיד לאחר התשלום
           </p>
         </div>
       </section>
-      <section className="container featured" aria-labelledby="more-title">
-        <div className="section-head">
-          <h2 id="more-title" className="section-title">
-            עוד מודלים
-          </h2>
-        </div>
-        <div className="product-grid product-grid--3">
+      <section className="section container" aria-labelledby="more-title">
+        <SectionHeader id="more-title" title="עוד מודלים" action={{ to: '/products', label: 'לכל המוצרים' }} />
+        <div className="product-grid product-grid--3 product-grid--related">
           {others.map((p) => (
-            <ProductCard key={p.id} product={p} showPrice />
+            <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>

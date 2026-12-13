@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { CloseIcon } from './Icons.jsx';
+import { IconButton } from './ui/Button.jsx';
 
 // Accessible modal surface: drawer (side) or dialog (centered/top).
 export default function Panel({ open, onClose, title, variant = 'drawer', children, footer }) {
@@ -13,7 +14,8 @@ export default function Panel({ open, onClose, title, variant = 'drawer', childr
     lastFocus.current = document.activeElement;
     document.body.classList.add('no-scroll');
     const t = setTimeout(() => {
-      const first = ref.current?.querySelector('[data-autofocus], input, button, a');
+      const first =
+        ref.current?.querySelector('[data-autofocus]') ?? ref.current?.querySelector('input, button, a');
       first?.focus();
     }, 20);
     const onKey = (e) => {
@@ -48,9 +50,9 @@ export default function Panel({ open, onClose, title, variant = 'drawer', childr
       <div className={`panel panel--${variant}`} role="dialog" aria-modal="true" aria-label={title} ref={ref}>
         <div className="panel-head">
           <h2>{title}</h2>
-          <button className="icon-btn" onClick={onClose} aria-label="סגירה">
+          <IconButton label="סגירה" onClick={onClose}>
             <CloseIcon />
-          </button>
+          </IconButton>
         </div>
         <div className="panel-body">{children}</div>
         {footer && <div className="panel-foot">{footer}</div>}

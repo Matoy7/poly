@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react';
 import { findProduct } from '../data/products.js';
+import { useToast } from './ToastContext.jsx';
 
 const CartContext = createContext(null);
 const KEY = 'poly-cart-v1';
@@ -36,6 +37,7 @@ function reducer(state, action) {
 export function CartProvider({ children }) {
   const [items, dispatch] = useReducer(reducer, undefined, load);
   const [open, setOpen] = useState(false);
+  const toast = useToast();
 
   useEffect(() => {
     try {
@@ -57,15 +59,20 @@ export function CartProvider({ children }) {
       total,
       open,
       setOpen,
+      // Feedback via toast + header count; the drawer opens only when asked for.
       add: (id, qty = 1) => {
         dispatch({ type: 'add', id, qty });
-        setOpen(true);
+        const p = findProduct(id);
+        toast({
+          message: `${p ? p.name : 'המוצר'} נוסף לעגלה`,
+          action: { label: 'לעגלה', onClick: () => setOpen(true) },
+        });
       },
       setQty: (id, qty) => dispatch({ type: 'set', id, qty }),
       remove: (id) => dispatch({ type: 'remove', id }),
       clear: () => dispatch({ type: 'clear' }),
     };
-  }, [items, open]);
+  }, [items, open, toast]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

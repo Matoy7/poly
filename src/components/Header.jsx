@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Logo from './Logo.jsx';
+import { IconButton } from './ui/Button.jsx';
 import { CartIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from './Icons.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { href } from '../router.js';
@@ -27,15 +28,15 @@ export default function Header({ route, onSearch, onAccount }) {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <button
-          className="icon-btn menu-toggle"
-          aria-label={menu ? 'סגירת תפריט' : 'פתיחת תפריט'}
+        <IconButton
+          className="menu-toggle"
+          label={menu ? 'סגירת תפריט' : 'פתיחת תפריט'}
           aria-expanded={menu}
           aria-controls="main-nav"
           onClick={() => setMenu((m) => !m)}
         >
           {menu ? <CloseIcon /> : <MenuIcon />}
-        </button>
+        </IconButton>
 
         <Logo className="header-logo" />
 
@@ -59,22 +60,19 @@ export default function Header({ route, onSearch, onAccount }) {
         </nav>
 
         <div className="header-actions">
-          <button className="icon-btn hide-sm" aria-label="החשבון שלי" onClick={onAccount}>
+          <IconButton className="hide-sm" label="החשבון שלי" onClick={onAccount}>
             <UserIcon />
-          </button>
-          <button className="icon-btn" aria-label="חיפוש" onClick={onSearch}>
+          </IconButton>
+          <IconButton label="חיפוש" onClick={onSearch}>
             <SearchIcon />
-          </button>
-          <button
-            className="icon-btn cart-btn"
-            aria-label={`עגלת קניות, ${count} פריטים`}
-            onClick={() => setOpen(true)}
-          >
+          </IconButton>
+          <IconButton className="cart-btn" label={`עגלת קניות, ${count} פריטים`} onClick={() => setOpen(true)}>
             <CartIcon />
-            <span className="cart-count" aria-hidden="true">
+            {/* key restarts the bump animation whenever the count changes */}
+            <span className="cart-count" key={count} aria-hidden="true">
               {count}
             </span>
-          </button>
+          </IconButton>
         </div>
       </div>
       {menu && <div className="nav-scrim" onClick={() => setMenu(false)} aria-hidden="true" />}
