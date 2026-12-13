@@ -5,13 +5,11 @@ import FeaturedProducts from '../components/FeaturedProducts.jsx';
 export default function Home() {
   return (
     <>
+      {/* Page heading kept for screen readers and SEO; not shown visually */}
+      <h1 className="sr-only">POLY — פסלי נייר בתלת-ממד</h1>
       <Hero />
-      <section className="intro container" aria-labelledby="intro-title">
-        <h1 id="intro-title">פסלי נייר בתלת-ממד</h1>
-        <p>קבצי הדפסה, פיפול והדבקה ליצירת מודלים מרהיבים מנייר</p>
-      </section>
-      <Steps />
       <FeaturedProducts />
+      <Steps />
     </>
   );
 }

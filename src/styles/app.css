@@ -257,6 +257,7 @@ main:focus {
 /* ───────── Hero ───────── */
 .hero {
   margin-top: var(--s-2);
+  margin-bottom: var(--s-8);
 }
 .hero-frame {
   position: relative;
@@ -289,22 +290,6 @@ main:focus {
   box-shadow: var(--shadow-sm);
 }
 
-/* ───────── Intro ───────── */
-.intro {
-  text-align: center;
-  padding-block: var(--s-8) 0;
-}
-.intro h1 {
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-black);
-  color: var(--c-teal-dark);
-}
-.intro p {
-  margin-top: var(--s-2);
-  font-size: var(--fs-base);
-  color: var(--c-text-2);
-}
-
 /* ───────── Section titles ───────── */
 .section-title {
   font-size: var(--fs-xl);
@@ -321,7 +306,7 @@ main:focus {
 
 /* ───────── Steps ───────── */
 .steps {
-  padding-block: var(--s-8) var(--section);
+  padding-block: 0;
 }
 .steps-list {
   list-style: none;
@@ -1202,11 +1187,6 @@ details p {
   }
   .hero img {
     border-radius: var(--r-md);
-  }
-  .intro p {
-    font-size: var(--fs-base);
-    max-width: 30ch;
-    margin-inline: auto;
   }
   /* Steps become a vertical, numbered list */
   .steps-list {
