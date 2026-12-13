@@ -8,7 +8,7 @@ export default function Hero() {
         <source
           type="image/webp"
           srcSet={`${asset('poly-hero-900.webp')} 900w, ${asset('poly-hero.webp')} 1774w`}
-          sizes="(max-width: 1240px) 100vw, 1200px"
+          sizes="(max-width: 600px) 100vw, 800px"
         />
         <img
           src={asset('poly-hero.jpg')}

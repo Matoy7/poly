@@ -258,6 +258,10 @@ main:focus {
 .hero {
   margin-top: var(--s-2);
 }
+.hero picture {
+  width: 70%; /* hero at 70% of the content width, centered */
+  margin-inline: auto;
+}
 .hero img {
   width: 100%;
   aspect-ratio: 2.15 / 1;
@@ -1162,6 +1166,9 @@ details p {
   }
   .hero {
     margin-top: 0;
+  }
+  .hero picture {
+    width: 100%;
   }
   .hero img {
     border-radius: var(--r-md);
