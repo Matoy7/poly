@@ -185,7 +185,7 @@ main:focus {
   display: inline-flex;
 }
 .header-logo {
-  width: 104px;
+  width: 97px; /* letter size unchanged after L–Y kerning (346/372) */
   height: auto;
 }
 .menu-toggle {
@@ -538,7 +538,7 @@ main {
   padding-bottom: max(var(--s-7), calc(var(--mtn-h) + 24px));
 }
 .footer-logo {
-  width: 140px;
+  width: 130px;
 }
 .tagline {
   margin-top: var(--s-3);
@@ -1108,7 +1108,7 @@ details p {
     gap: 4px;
   }
   .header-logo {
-    width: 96px;
+    width: 89px;
   }
   .menu-toggle {
     display: inline-grid;

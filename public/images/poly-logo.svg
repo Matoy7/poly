@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 100" role="img" aria-label="POLY">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 100" role="img" aria-label="POLY">
   <title>POLY</title>
   <g fill="#FF7417" fill-rule="evenodd">
     <path d="M0 0H62L80 18V52L62 70H26V100H0ZM26 22V48H50L54 44V26L50 22Z"/>
     <path d="M116 0H160L184 24V76L160 100H116L92 76V24ZM130 26L118 38V62L130 74H146L158 62V38L146 26Z"/>
     <path d="M196 0H222V76H266V100H196Z"/>
-    <path d="M276 0H306L324 34L342 0H372L337 58V100H311V58Z"/>
+    <path d="M250 0H280L298 34L316 0H346L311 58V100H285V58Z"/>
   </g>
 </svg>

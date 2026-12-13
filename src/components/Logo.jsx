@@ -6,7 +6,7 @@ export default function Logo({ className = '', linked = true }) {
       src={asset('poly-logo.svg')}
       alt="POLY"
       className={`logo ${className}`}
-      width="372"
+      width="346"
       height="100"
     />
   );
