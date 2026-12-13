@@ -8,15 +8,14 @@ import Home from './pages/Home.jsx';
 import Products from './pages/Products.jsx';
 import ProductPage from './pages/ProductPage.jsx';
 import NotFound from './pages/NotFound.jsx';
-import { Blog, HowItWorks, Inspiration, Privacy, Support, Terms } from './pages/ContentPages.jsx';
+import { Contact, HowItWorks, Privacy, Support, Terms } from './pages/ContentPages.jsx';
 import { useRoute } from './router.js';
 
 const PAGES = {
   '/': Home,
   '/products': Products,
   '/how-it-works': HowItWorks,
-  '/inspiration': Inspiration,
-  '/blog': Blog,
+  '/contact': Contact,
   '/support': Support,
   '/terms': Terms,
   '/privacy': Privacy,

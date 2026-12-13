@@ -8,8 +8,7 @@ export const NAV = [
   { path: '/', label: 'בית' },
   { path: '/products', label: 'מוצרים' },
   { path: '/how-it-works', label: 'איך זה עובד' },
-  { path: '/inspiration', label: 'השראה' },
-  { path: '/blog', label: 'בלוג' },
+  { path: '/contact', label: 'צרו קשר' },
 ];
 
 const isActive = (current, path) =>

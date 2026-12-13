@@ -6,7 +6,7 @@ import { FacebookIcon, InstagramIcon, PinterestIcon, YoutubeIcon } from './Icons
 const SUPPORT = [
   { path: '/support', label: 'שאלות נפוצות' },
   { path: '/support#downloads', label: 'הורדות וקבצים' },
-  { path: '/support#contact', label: 'צור קשר' },
+  { path: '/contact', label: 'צור קשר' },
   { path: '/how-it-works', label: 'מדריך הרכבה' },
 ];
 

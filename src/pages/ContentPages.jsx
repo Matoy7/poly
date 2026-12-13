@@ -1,7 +1,5 @@
 import PageHeader from './PageHeader.jsx';
 import Steps from '../components/Steps.jsx';
-import { products } from '../data/products.js';
-import { ProductImage } from '../components/ProductCard.jsx';
 import { asset, href } from '../router.js';
 
 export function HowItWorks() {
@@ -28,55 +26,18 @@ export function HowItWorks() {
   );
 }
 
-export function Inspiration() {
+export function Contact() {
   return (
     <>
-      <PageHeader title="השראה" subtitle="כמה רעיונות לשלב פסלי נייר בבית, במשרד ובחדרי ילדים." />
-      <section className="container gallery">
-        {products.map((p, i) => (
-          <figure key={p.id} className={`gallery-item ${i === 0 ? 'gallery-item--wide' : ''}`}>
-            <ProductImage product={p} />
-            <figcaption>
-              <a href={href(`/product/${p.id}`)}>{p.name}</a>
-            </figcaption>
-          </figure>
-        ))}
-      </section>
-    </>
-  );
-}
-
-const POSTS = [
-  {
-    title: 'איזה נייר הכי מתאים לפסלי Low-Poly?',
-    excerpt: 'משקל, גימור וצבע — כל מה שצריך לדעת לפני שמדפיסים את המודל הראשון.',
-    date: 'דצמבר 2026',
-  },
-  {
-    title: '5 טיפים לקיפולים חדים ומדויקים',
-    excerpt: 'סימון מוקדם של קווי הקיפול הוא ההבדל בין מודל טוב למודל מושלם.',
-    date: 'נובמבר 2026',
-  },
-  {
-    title: 'בונים עם ילדים: המודלים שהכי מתאימים להתחלה',
-    excerpt: 'איך להפוך את ההרכבה לפעילות משפחתית מהנה, בלי תסכולים.',
-    date: 'אוקטובר 2026',
-  },
-];
-
-export function Blog() {
-  return (
-    <>
-      <PageHeader title="בלוג" subtitle="מדריכים, טיפים וסיפורים מאחורי הקלעים." />
-      <section className="container posts">
-        {POSTS.map((p) => (
-          <article key={p.title} className="post-card">
-            <p className="eyebrow">{p.date}</p>
-            <h2>{p.title}</h2>
-            <p>{p.excerpt}</p>
-            <span className="soon">בקרוב</span>
-          </article>
-        ))}
+      <PageHeader title="צרו קשר" subtitle="שאלה, בקשה או מודל שהייתם רוצים לראות? נשמח לשמוע." />
+      <section className="container prose-block">
+        <p>
+          כתבו לנו ונחזור אליכם תוך יום עסקים:{' '}
+          <a href="mailto:hello@poly.co.il" dir="ltr">hello@poly.co.il</a>
+        </p>
+        <p>
+          לשאלות נפוצות על הורדות, הדפסה והרכבה — <a href={href('/support')}>שירות לקוחות</a>.
+        </p>
       </section>
     </>
   );
