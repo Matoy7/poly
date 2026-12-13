@@ -22,7 +22,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
-      <img className="footer-mountains" src={asset('poly-mountains-left.png')} alt="" aria-hidden="true" />
+      <img className="footer-mountains" src={asset('poly-mountains-footer.png')} alt="" aria-hidden="true" />
       <div className="container footer-inner">
         <div className="footer-brand">
           <Logo className="footer-logo" />
