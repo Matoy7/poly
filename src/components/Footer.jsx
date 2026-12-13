@@ -19,7 +19,6 @@ const SOCIAL = [
 ];
 
 export default function Footer() {
-  const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
       <img className="footer-mountains" src={asset('poly-mountains-footer.png')} alt="" aria-hidden="true" />
@@ -68,21 +67,6 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="container footer-bottom">
-        <div className="footer-bottom-inner">
-        <p>
-          © {year} <span lang="en">POLY</span>. כל הזכויות שמורות.
-        </p>
-        <ul>
-          <li>
-            <a href={href('/terms')}>תנאי שימוש</a>
-          </li>
-          <li>
-            <a href={href('/privacy')}>מדיניות פרטיות</a>
-          </li>
-        </ul>
-        </div>
-      </div>
     </footer>
   );
 }
