@@ -10,6 +10,7 @@
   --c-text-2: #606568;
 
   --c-line: rgba(7, 59, 62, 0.12);
+  --c-surface: #f7efe8; /* panel tone, a step down from the page cream */
   --c-orange-hover: #ec6409;
 
   /* Type */

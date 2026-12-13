@@ -12,10 +12,11 @@ export default function Steps({ title = 'רק 5 שלבים', detailed = false, h
   const H = `h${headingLevel}`;
   return (
     <section className={`steps container ${detailed ? 'steps--detailed' : ''}`} aria-labelledby="steps-title">
-      <H id="steps-title" className="section-title center">
-        {title}
-      </H>
-      <ol className="steps-list">
+      <div className="steps-panel">
+        <H id="steps-title" className="steps-tab">
+          {title}
+        </H>
+        <ol className="steps-list">
         {STEPS.map((s, i) => (
           <li key={s.label} className="step">
             <img src={asset(s.icon)} alt="" width="64" height="64" className="step-icon" />
@@ -26,6 +27,7 @@ export default function Steps({ title = 'רק 5 שלבים', detailed = false, h
           </li>
         ))}
       </ol>
+      </div>
     </section>
   );
 }
