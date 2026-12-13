@@ -69,6 +69,7 @@ export default function Footer() {
       </div>
 
       <div className="container footer-bottom">
+        <div className="footer-bottom-inner">
         <p>
           © {year} <span lang="en">POLY</span>. כל הזכויות שמורות.
         </p>
@@ -80,6 +81,7 @@ export default function Footer() {
             <a href={href('/privacy')}>מדיניות פרטיות</a>
           </li>
         </ul>
+        </div>
       </div>
     </footer>
   );

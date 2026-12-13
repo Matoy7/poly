@@ -466,13 +466,12 @@ main {
   padding-bottom: var(--section);
 }
 .site-footer {
-  --mtn-w: clamp(220px, 32vw, 460px);
+  --mtn-w: clamp(200px, 30vw, 440px);
+  --mtn-h: calc(var(--mtn-w) / 3.78); /* image ratio */
   position: relative;
   overflow: hidden;
   background: var(--c-teal-dark);
   color: var(--c-bg);
-  /* reserve the bottom strip for the mountains (image ratio ≈ 3.78:1) */
-  padding-bottom: calc(var(--mtn-w) / 3.78);
 }
 .footer-mountains {
   position: absolute;
@@ -546,11 +545,17 @@ main {
   color: var(--c-orange) !important;
 }
 .footer-bottom {
+  /* the bottom row shares its line with the mountains: it stops where they start */
+  --outside: max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2);
+  padding-inline-end: max(var(--gutter), calc(var(--mtn-w) + 24px - var(--outside)));
+}
+.footer-bottom-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--s-4);
-  padding-block: var(--s-5);
+  gap: var(--s-2) var(--s-5);
+  min-height: var(--mtn-h);
+  padding-block: var(--s-3);
   border-top: 1px solid rgba(251, 245, 239, 0.12);
   font-size: var(--fs-sm);
   color: rgba(251, 245, 239, 0.6);
@@ -1244,9 +1249,14 @@ details p {
   .footer-col:last-child {
     grid-column: 1 / -1;
   }
-  .footer-bottom {
+  .site-footer {
+    --mtn-w: 130px;
+  }
+  .footer-bottom-inner {
     flex-direction: column-reverse;
     align-items: flex-start;
+    justify-content: center;
+    font-size: var(--fs-xs);
   }
   .gallery,
   .posts {
