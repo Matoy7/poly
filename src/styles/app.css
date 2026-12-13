@@ -139,7 +139,7 @@ main:focus {
   gap: 6px;
   color: var(--c-orange);
   font-weight: var(--fw-medium);
-  font-size: var(--fs-md);
+  font-size: var(--fs-sm);
   min-height: 44px;
 }
 .text-link svg {
@@ -185,7 +185,7 @@ main:focus {
   display: inline-flex;
 }
 .header-logo {
-  width: 118px;
+  width: 104px;
   height: auto;
 }
 .menu-toggle {
@@ -206,7 +206,7 @@ main:focus {
   position: relative;
   display: inline-block;
   padding: 10px 2px;
-  font-size: var(--fs-base);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   color: var(--c-teal-dark);
   transition: color 0.2s var(--ease);
@@ -260,8 +260,9 @@ main:focus {
 }
 .hero img {
   width: 100%;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 2.15 / 1;
   object-fit: cover;
+  object-position: 50% 27%;
   border-radius: var(--r-lg);
   background: var(--c-teal);
   box-shadow: var(--shadow-sm);
@@ -270,7 +271,7 @@ main:focus {
 /* ───────── Intro ───────── */
 .intro {
   text-align: center;
-  padding-block: var(--section) var(--s-4);
+  padding-block: var(--s-8) 0;
 }
 .intro h1 {
   font-size: var(--fs-2xl);
@@ -278,8 +279,8 @@ main:focus {
   color: var(--c-teal-dark);
 }
 .intro p {
-  margin-top: var(--s-3);
-  font-size: var(--fs-md);
+  margin-top: var(--s-2);
+  font-size: var(--fs-base);
   color: var(--c-text-2);
 }
 
@@ -294,16 +295,17 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
-  margin-bottom: var(--s-6);
+  margin-bottom: var(--s-5);
 }
 
 /* ───────── Steps ───────── */
 .steps {
-  padding-block: var(--s-7) var(--section);
+  padding-block: var(--s-8) var(--section);
 }
 .steps-list {
   list-style: none;
-  margin: var(--s-6) 0 0;
+  margin: var(--s-6) auto 0;
+  max-width: 980px;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -320,11 +322,11 @@ main:focus {
   border-inline-start: 1px solid var(--c-line);
 }
 .step-icon {
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
 }
 .step-label {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-md);
   font-weight: var(--fw-bold);
   color: var(--c-teal-dark);
 }
@@ -347,7 +349,7 @@ main:focus {
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--s-5);
+  gap: var(--s-5) 20px;
 }
 .product-grid--3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -402,10 +404,10 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   gap: var(--s-3);
-  padding: var(--s-4) var(--s-4) var(--s-4) var(--s-3);
+  padding: 14px var(--s-4) var(--s-4) var(--s-3);
 }
 .product-name {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-md);
   font-weight: var(--fw-bold);
 }
 .product-name a:hover {
@@ -423,8 +425,8 @@ main:focus {
 .add-btn {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--r-pill);
   border: 1.5px solid var(--c-line);
   color: var(--c-teal-dark);
@@ -461,7 +463,7 @@ main:focus {
 /* ───────── Footer ───────── */
 main {
   min-height: 50vh;
-  padding-bottom: clamp(110px, 14vw, 190px);
+  padding-bottom: clamp(72px, 9vw, 120px);
 }
 .site-footer {
   position: relative;
@@ -1129,11 +1131,11 @@ details p {
     padding-inline: var(--s-2);
   }
   .step-label {
-    font-size: var(--fs-md);
+    font-size: var(--fs-base);
   }
   .step-icon {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
   }
   .product-detail {
     grid-template-columns: 1fr;

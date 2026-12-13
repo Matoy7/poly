@@ -18,9 +18,9 @@
   --fs-sm: 0.9375rem;
   --fs-base: 1rem;
   --fs-md: 1.125rem;
-  --fs-lg: 1.375rem;
-  --fs-xl: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
-  --fs-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  --fs-2xl: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-bold: 700;
@@ -36,7 +36,7 @@
   --s-7: 48px;
   --s-8: 64px;
   --s-9: 96px;
-  --section: clamp(48px, 6vw, 88px);
+  --section: clamp(48px, 5.5vw, 80px);
 
   /* Shape */
   --r-sm: 10px;
@@ -50,9 +50,9 @@
   --shadow-lg: 0 24px 60px rgba(7, 59, 62, 0.22);
 
   /* Layout */
-  --container: 1200px;
+  --container: 1140px;
   --gutter: clamp(16px, 3vw, 32px);
-  --header-h: 80px;
+  --header-h: 72px;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
