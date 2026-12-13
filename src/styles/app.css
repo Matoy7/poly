@@ -463,18 +463,23 @@ main:focus {
 /* ───────── Footer ───────── */
 main {
   min-height: 50vh;
-  padding-bottom: clamp(72px, 9vw, 120px);
+  padding-bottom: var(--section);
 }
 .site-footer {
+  --mtn-w: clamp(220px, 32vw, 460px);
   position: relative;
+  overflow: hidden;
   background: var(--c-teal-dark);
   color: var(--c-bg);
+  /* reserve the bottom strip for the mountains (image ratio ≈ 3.78:1) */
+  padding-bottom: calc(var(--mtn-w) / 3.78);
 }
 .footer-mountains {
   position: absolute;
-  inset-inline-end: 0;
-  bottom: calc(100% - 1px);
-  width: clamp(240px, 38vw, 560px);
+  inset-inline-end: 0; /* RTL: bottom-left corner */
+  bottom: 0;
+  width: var(--mtn-w);
+  height: auto;
   pointer-events: none;
   user-select: none;
 }
