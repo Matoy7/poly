@@ -20,7 +20,7 @@ export default function Hero() {
         />
       </picture>
         <a href={href('/products')} className="btn btn--primary hero-cta" lang="en" dir="ltr">
-          SHOP
+          EXPLORE
         </a>
       </div>
     </section>
