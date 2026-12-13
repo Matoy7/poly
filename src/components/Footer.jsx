@@ -1,6 +1,6 @@
 import Logo from './Logo.jsx';
 import { NAV } from './Header.jsx';
-import { href, asset } from '../router.js';
+import { href } from '../router.js';
 import { FacebookIcon, InstagramIcon, PinterestIcon, YoutubeIcon } from './Icons.jsx';
 
 const SUPPORT = [
@@ -21,7 +21,6 @@ const SOCIAL = [
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <img className="footer-mountains" src={asset('poly-mountains-footer.png')} alt="" aria-hidden="true" />
       <div className="container footer-inner">
         <div className="footer-brand">
           <Logo className="footer-logo" />

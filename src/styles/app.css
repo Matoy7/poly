@@ -513,29 +513,15 @@ main {
   padding-bottom: 48px;
 }
 .site-footer {
-  --mtn-w: clamp(200px, 30vw, 440px);
-  --mtn-h: calc(var(--mtn-w) / 3.78); /* image ratio */
   position: relative;
-  overflow: hidden;
   background: var(--c-teal-dark);
   color: var(--c-bg);
-}
-.footer-mountains {
-  position: absolute;
-  inset-inline-end: 0; /* RTL: bottom-left corner */
-  bottom: 0;
-  width: var(--mtn-w);
-  height: auto;
-  pointer-events: none;
-  user-select: none;
 }
 .footer-inner {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr;
   gap: var(--s-7);
-  padding-top: var(--s-8);
-  /* clear the corner mountains now that the bottom row is gone */
-  padding-bottom: max(var(--s-7), calc(var(--mtn-h) + 24px));
+  padding-block: var(--s-8) var(--s-7);
 }
 .footer-logo {
   width: 130px;
@@ -1293,9 +1279,6 @@ details p {
   }
   .footer-col:last-child {
     grid-column: 1 / -1;
-  }
-  .site-footer {
-    --mtn-w: 130px;
   }
   .gallery,
   .posts {
