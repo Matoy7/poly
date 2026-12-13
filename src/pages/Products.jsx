@@ -5,8 +5,10 @@ import { products, difficultyLabel } from '../data/products.js';
 
 const FILTERS = [0, 1, 2, 3];
 
-export default function Products() {
-  const [level, setLevel] = useState(0);
+export default function Products({ query = '' }) {
+  // ?level=1|2|3 preselects a difficulty (used by the home page category cards)
+  const initial = Number(new URLSearchParams(query).get('level'));
+  const [level, setLevel] = useState(FILTERS.includes(initial) ? initial : 0);
   const list = level ? products.filter((p) => p.difficulty === level) : products;
   return (
     <>

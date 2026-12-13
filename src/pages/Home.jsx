@@ -1,6 +1,7 @@
 import Hero from '../components/Hero.jsx';
 import Steps from '../components/Steps.jsx';
 import FeaturedProducts from '../components/FeaturedProducts.jsx';
+import DifficultyCategories from '../components/DifficultyCategories.jsx';
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       </section>
       <FeaturedProducts />
       <Steps />
+      <DifficultyCategories />
     </>
   );
 }

@@ -22,15 +22,16 @@ const PAGES = {
   '/privacy': Privacy,
 };
 
-function renderPage(path) {
+function renderPage(path, query) {
   const m = path.match(/^\/product\/([\w-]+)$/);
   if (m) return <ProductPage id={m[1]} key={m[1]} />;
+  if (path === '/products') return <Products key={query} query={query} />;
   const Page = PAGES[path] || NotFound;
   return <Page />;
 }
 
 export default function App() {
-  const { path } = useRoute();
+  const { path, query } = useRoute();
   const [search, setSearch] = useState(false);
   const [account, setAccount] = useState(false);
 
@@ -44,7 +45,7 @@ export default function App() {
       </a>
       <Header route={path} onSearch={() => setSearch(true)} onAccount={() => setAccount(true)} />
       <main id="main" tabIndex={-1}>
-        {renderPage(path)}
+        {renderPage(path, query)}
       </main>
       <Footer />
       <CartDrawer />

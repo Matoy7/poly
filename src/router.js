@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react';
 const parse = () => {
   const raw = window.location.hash.replace(/^#/, '') || '/';
   const [pathPart, anchor = ''] = raw.split('#');
-  const path = pathPart.split('?')[0];
-  return { path: path.startsWith('/') ? path : '/', anchor };
+  const [path, query = ''] = pathPart.split('?');
+  return { path: path.startsWith('/') ? path : '/', anchor, query };
 };
 
 export function useRoute() {
