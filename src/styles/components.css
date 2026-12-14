@@ -672,3 +672,47 @@
 .search-name {
   font-weight: var(--weight-bold);
 }
+
+/* ───────── Section header end group (see-all link + carousel controls) ───────── */
+.section-header-end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.carousel-arrows {
+  display: flex;
+  gap: var(--space-1);
+}
+.icon-btn:disabled {
+  color: var(--color-text-disabled);
+  background: none;
+  border-color: var(--color-border);
+  cursor: default;
+}
+
+/* ───────── Product track (featured: arrows on desktop, "עוד" on mobile) ───────── */
+.product-track {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* room for the card hover lift + shadow, which overflow would otherwise clip */
+  margin: calc(-1 * var(--space-1));
+  padding: var(--space-1);
+  scroll-padding-inline: var(--space-1);
+}
+.product-track::-webkit-scrollbar {
+  display: none;
+}
+.product-track-item {
+  display: flex;
+  flex: 0 0 calc((100% - 2 * var(--space-3)) / 3);
+  scroll-snap-align: start;
+}
+.product-track-item > * {
+  flex: 1;
+}
+.show-more {
+  display: none;
+}

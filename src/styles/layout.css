@@ -341,6 +341,9 @@
 
 /* ═════════ Compact nav ≤860 ═════════ */
 @media (max-width: 860px) {
+  .product-track-item {
+    flex-basis: calc((100% - var(--space-3)) / 2);
+  }
   .header-inner {
     grid-template-columns: auto 1fr auto auto;
     grid-template-areas: 'logo . actions menu';
@@ -589,6 +592,27 @@
   }
   .product-grid--related > :nth-child(n + 3) {
     display: none;
+  }
+
+  /* Featured on mobile: 2-col grid, one row shown, "עוד" reveals the rest; no arrows */
+  .product-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .product-track-item.is-more {
+    display: none;
+  }
+  .carousel-arrows {
+    display: none;
+  }
+  .show-more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-3);
   }
 
   /* Product card: name ↔ price row, then difficulty ↔ compact orange + button */
