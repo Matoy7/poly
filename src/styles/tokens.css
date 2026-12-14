@@ -125,6 +125,7 @@
   --shadow-cta: 0 8px 16px rgb(7 59 62 / 0.28); /* CTA placed on imagery */
 
   /* ── Sizing ───────────────────────────────────────────────── */
+  --control-xs: 32px; /* compact icon controls on mobile cards (hit area stays 44) */
   --control-sm: 40px;
   --control-md: 48px;
   --control-lg: 56px;

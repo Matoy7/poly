@@ -29,9 +29,9 @@ const CATEGORIES = [
 
 export default function DifficultyCategories() {
   return (
-    <section className="section container" aria-labelledby="levels-title">
+    <section className="section levels container" aria-labelledby="levels-title">
       <SectionHeader id="levels-title" title="דגמים לפי רמת קושי" />
-      <div className="product-grid product-grid--3 product-grid--stack-sm">
+      <div className="product-grid product-grid--3 product-grid--levels">
         {CATEGORIES.map((c) => {
           const to = `/products?level=${c.level}`;
           return (
