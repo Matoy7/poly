@@ -85,7 +85,8 @@
   --text-product: 1rem; /* 16 → 15 — product & category titles, step labels */
   --text-price: 0.9375rem; /* 15 → 14 — card prices */
   --text-sm: 0.875rem; /* 14 → 13 — secondary text, descriptions, small buttons */
-  --text-nav: 0.875rem; /* 14 → 13 — navigation, footer links */
+  --text-nav: 0.875rem; /* 14 → 13 — footer links */
+  --text-nav-header: 1rem; /* 16 — header navigation */
   --text-caption: 0.8125rem; /* 13 → 12 — badges, meta, difficulty label */
 
   --weight-regular: 400; /* body */

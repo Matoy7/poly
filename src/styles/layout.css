@@ -66,7 +66,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-min);
-  font-size: var(--text-nav);
+  font-size: var(--text-nav-header);
   font-weight: var(--weight-medium);
   color: var(--color-text);
   transition: color var(--duration-fast) var(--ease);
@@ -383,7 +383,7 @@
   .main-nav a {
     display: flex;
     min-height: var(--space-7); /* rows stay tall for touch */
-    font-size: var(--text-nav);
+    font-size: var(--text-nav-header);
     border-bottom: var(--border-width) solid var(--color-border);
   }
   .main-nav a::after {
