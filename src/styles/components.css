@@ -246,7 +246,7 @@
 }
 
 /* ───────── Product grid ─────────
-   default 4-up · --3 three-up · --levels 2 + 1 centered on mobile · --related shows 2 on mobile */
+   default 4-up · --3 three-up · --levels swipe carousel on mobile (2 + peek) · --related shows 2 on mobile */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

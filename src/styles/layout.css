@@ -8,7 +8,7 @@
   padding-top: var(--space-6);
 }
 .intro + .section {
-  padding-top: var(--space-4);
+  padding-top: var(--space-5);
 }
 .page-header + .section {
   padding-top: 0;
@@ -167,18 +167,14 @@
 }
 
 /* ───────── Intro (home title group) ───────── */
+/* Home title group: kept in the DOM (page h1 for SEO / screen readers) but not shown */
 .intro {
-  padding-top: var(--space-4);
-  text-align: center;
-}
-.intro h1 {
-  font-size: var(--text-h1);
-  font-weight: var(--weight-extrabold);
-}
-.intro p {
-  margin-top: var(--space-1);
-  font-size: var(--text-body-lg);
-  color: var(--color-text-secondary);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* ───────── Steps (feature block with raised tab) ───────── */
@@ -434,18 +430,9 @@
     background: var(--color-media);
     box-shadow: var(--shadow-sm);
   }
-  /* Mobile: hero image only — no CTA; the intro title stays for SEO/screen readers but isn't shown */
+  /* Mobile: hero image only — no CTA */
   .hero-brand {
     display: none;
-  }
-  .intro {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
   }
   .intro + .section {
     padding-top: var(--space-3);
@@ -531,19 +518,29 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
   }
-  /* Difficulty categories: two cards, then the third centered at the same width */
+  /* Difficulty categories: swipe carousel — two cards visible, the third peeks in from the edge */
   .levels .section-header {
     justify-content: center;
   }
   .product-grid--levels {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-2) var(--space-1);
+    display: flex;
+    gap: var(--space-1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter)); /* bleed to the screen edge */
+    padding-inline: var(--gutter);
+    padding-bottom: var(--space-0-5); /* room for the card shadow */
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .product-grid--levels::-webkit-scrollbar {
+    display: none;
   }
   .product-grid--levels > * {
-    grid-column: span 2;
-  }
-  .product-grid--levels > :nth-child(3) {
-    grid-column: 2 / span 2;
+    flex: 0 0 calc((100% - var(--space-1)) / 2.3);
+    scroll-snap-align: start;
   }
   /* Category card on mobile: centered info, + pinned to the card's bottom-left (inline end in RTL).
      The body stays unpositioned so the stretched card link still covers the whole card. */
@@ -583,6 +580,9 @@
   /* Cards: full-width purchase button keeps a 44px touch target */
   .product-cta {
     min-height: var(--touch-min);
+  }
+  .product-cta .btn-cart-label {
+    display: none; /* icon only on mobile cards; the aria-label names the product */
   }
   .difficulty-label {
     display: none;

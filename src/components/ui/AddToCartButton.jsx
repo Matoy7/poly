@@ -10,6 +10,7 @@ const ADDED_MS = 1600; // confirmation state before returning to idle
  * AddToCartButton — the single purchase action (solid brand orange, cart icon, "הוספה לסל").
  * States: idle → loading (aria-busy, further clicks ignored) → added ("נוסף לסל", deep teal) → idle.
  * Adds through CartContext, so the header count and the toast update as everywhere else.
+ * On mobile product cards the label is hidden (icon only); the aria-label keeps the name.
  * size: 'sm' (product cards) | 'lg' (product page). `block` = full width.
  */
 export default function AddToCartButton({ product, size = 'sm', block = false, className = '' }) {
@@ -47,15 +48,15 @@ export default function AddToCartButton({ product, size = 'sm', block = false, c
     >
       {state === 'loading' ? (
         <>
-          <span className="spinner" aria-hidden="true" /> מוסיף…
+          <span className="spinner" aria-hidden="true" /> <span className="btn-cart-label">מוסיף…</span>
         </>
       ) : state === 'added' ? (
         <>
-          <CheckIcon size={18} /> נוסף לסל
+          <CheckIcon size={18} /> <span className="btn-cart-label">נוסף לסל</span>
         </>
       ) : (
         <>
-          <CartIcon size={18} /> הוספה לסל
+          <CartIcon size={18} /> <span className="btn-cart-label">הוספה לסל</span>
         </>
       )}
     </Button>
