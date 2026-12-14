@@ -5,14 +5,20 @@ import Button from './ui/Button.jsx';
  * Hero — supplied background (animals on the left, open teal on the right) with the
  * supplied POLY logo as a separate element in that open space.
  * Desktop/tablet: one wide frame, logo + CTA on the right.
- * Mobile: logo on its own teal band above a dedicated crop of the animals (not a shrunken desktop).
+ * Mobile (≤600): the previous hero artwork (poly-hero, logo baked in) with EXPLORE below it.
  */
 export default function Hero() {
   return (
     <section className="container hero" aria-label="POLY — Cut. Fold. Glue.">
       <div className="hero-frame">
         <picture className="hero-bg">
-          <source media="(max-width: 600px)" srcSet={asset('poly_hero_background-mobile.webp')} />
+          {/* mobile keeps the previous hero artwork (logo baked in) */}
+          <source
+            media="(max-width: 600px)"
+            type="image/webp"
+            srcSet={`${asset('poly-hero-900.webp')} 900w, ${asset('poly-hero.webp')} 1774w`}
+            sizes="100vw"
+          />
           <source
             type="image/webp"
             srcSet={`${asset('poly_hero_background-1104.webp')} 1104w, ${asset('poly_hero_background.webp')} 1658w`}
@@ -28,6 +34,8 @@ export default function Hero() {
         </picture>
         <div className="hero-brand">
           <picture>
+            {/* hidden on mobile — 1px placeholder so the logo isn't downloaded there */}
+            <source media="(max-width: 600px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
             <source type="image/webp" srcSet={asset('poly_hero_logo.webp')} />
             <img
               className="hero-logo"

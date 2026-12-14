@@ -20,7 +20,7 @@ export default {
 
 export const HeroStory = {
   name: 'Hero',
-  parameters: { docs: { description: { story: 'רקע ההירו (חיות משמאל) + לוגו POLY נפרד במרחב הפתוח מימין, עם CTA ‏EXPLORE. דסקטופ 1104×371. במובייל: חיתוך ייעודי של החיות, והלוגו + CTA על רצועה בטורקיז של היצירה — לא הקטנה של הדסקטופ.' } } },
+  parameters: { docs: { description: { story: 'רקע ההירו (חיות משמאל) + לוגו POLY נפרד במרחב הפתוח מימין, עם CTA ‏EXPLORE. דסקטופ 1104×371. במובייל (≤600): תמונת ההירו הקודמת (הלוגו חלק מהתמונה) ו-EXPLORE מתחתיה.' } } },
   render: () => <Hero />,
 };
 export const HeroMobile = { name: 'Hero · mobile', globals: { viewport: { value: 'mobile' } }, render: () => <Hero /> };

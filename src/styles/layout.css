@@ -420,21 +420,28 @@
   .hero {
     margin-top: 0;
   }
-  /* Mobile hero: dedicated crop of the animals, logo re-placed on a band of the artwork's teal */
+  /* Mobile hero: the previous artwork (poly-hero, logo baked in) with EXPLORE below — as before the update */
   .hero-frame {
-    border-radius: var(--radius-md);
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
   }
   .hero-bg img {
-    aspect-ratio: 965 / 557;
+    aspect-ratio: 2.15 / 1;
+    object-position: 50% 27%;
+    border-radius: var(--radius-md);
+    background: var(--color-media);
+    box-shadow: var(--shadow-sm);
   }
   .hero-brand {
     position: static;
     width: auto;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-2);
+    padding: 0;
+    margin-top: var(--space-2);
   }
   .hero-brand > picture {
-    width: min(240px, 66%);
+    display: none; /* logo is part of the mobile artwork */
   }
   .hero-cta {
     min-height: var(--touch-min);
