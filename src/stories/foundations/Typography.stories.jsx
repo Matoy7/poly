@@ -7,7 +7,7 @@ const sample = 'פסלי נייר בתלת-ממד';
 export const Typography = {
   render: () => (
     <div>
-      <Heading sub="Rubik · עברית RTL. גדלים עם clamp() מתכווננים בין מובייל לדסקטופ — שנו viewport כדי לראות.">סולם טיפוגרפי</Heading>
+      <Heading sub="Heebo (עברית) + Inter (לטינית ומספרים). טוקנים לפי תפקיד; ערכי המובייל (≤600px) מוגדרים ב-tokens.css — שנו viewport למובייל כדי לראות אותם.">סולם טיפוגרפי</Heading>
       <TokenTable
         items={byPrefix('--text-')}
         previewWidth={360}
