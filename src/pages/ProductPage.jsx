@@ -1,8 +1,8 @@
 import { findProduct, products, difficultyLabel } from '../data/products.js';
 import ProductCard, { ProductImage } from '../components/ProductCard.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { href } from '../router.js';
-import { ChevronIcon, DownloadIcon } from '../components/Icons.jsx';
+import { DownloadIcon } from '../components/Icons.jsx';
+import Breadcrumbs from '../components/ui/Breadcrumbs.jsx';
 import Button from '../components/ui/Button.jsx';
 import Badge from '../components/ui/Badge.jsx';
 import Price from '../components/ui/Price.jsx';
@@ -18,13 +18,13 @@ export default function ProductPage({ id }) {
 
   return (
     <>
-      <nav className="container crumbs" aria-label="פירורי לחם">
-        <a href={href('/')}>בית</a>
-        <ChevronIcon size={16} />
-        <a href={href('/products')}>מוצרים</a>
-        <ChevronIcon size={16} />
-        <span aria-current="page">{product.name}</span>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: 'בית', to: '/' },
+          { label: 'מוצרים', to: '/products' },
+          { label: product.name },
+        ]}
+      />
       <section className="container product-detail">
         <div className="detail-media">
           <ProductImage product={product} eager sizes="(max-width: 860px) 100vw, 560px" />

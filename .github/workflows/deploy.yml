@@ -32,6 +32,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Build Storybook (published at /poly/storybook/)
+        run: |
+          npm run build-storybook -- --quiet
+          cp -r storybook-static dist/storybook
+
       - name: Configure Pages
         uses: actions/configure-pages@v6
         with:

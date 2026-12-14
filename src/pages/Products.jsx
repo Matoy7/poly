@@ -16,7 +16,10 @@ export default function Products({ query = '' }) {
   return (
     <>
       <PageHeader title="כל המודלים" subtitle="קובץ PDF אחד, נייר, מספריים ודבק — וזה כל מה שצריך." />
-      <section className="container">
+      <section className="container" aria-labelledby="catalog-title">
+        <h2 id="catalog-title" className="sr-only">
+          רשימת המודלים
+        </h2>
         <div className="filters" role="group" aria-label="סינון לפי רמת קושי">
           {FILTERS.map((f) => (
             <Chip key={f} active={level === f} count={countFor(f)} onClick={() => setLevel(f)}>

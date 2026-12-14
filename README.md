@@ -10,6 +10,19 @@ Hebrew (RTL) storefront for downloadable Low-Poly paper sculptures.
 - Hash routing (`src/router.js`) so every page works on GitHub Pages
 - Cart state in React context, persisted to `localStorage`
 
+## Storybook — component library
+
+Every shared component, documented with the real app code, tokens and styles (Hebrew RTL first, LTR toggle, mobile/tablet/desktop viewports, a11y checks, interaction tests).
+
+**Live:** https://matoy7.github.io/poly/storybook/
+
+```bash
+npm run storybook        # http://localhost:6006
+npm run build-storybook  # static build in storybook-static/
+```
+
+Stories live next to their components (`*.stories.jsx`); foundations read `src/styles/tokens.css` directly. Before building something new, check Storybook — add a documented variant to an existing component instead of a new one.
+
 ## Develop
 
 ```bash

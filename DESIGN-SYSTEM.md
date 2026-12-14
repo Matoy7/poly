@@ -2,6 +2,8 @@
 
 Single source of truth: `src/styles/tokens.css`. Components use **semantic tokens only**.
 
+**Component catalog:** Storybook (`npm run storybook`, live at https://matoy7.github.io/poly/storybook/) documents every component below with the real code, props, variants, states, RTL/LTR, viewports and a11y checks.
+
 ## Styles
 | File | Contents |
 |---|---|
@@ -48,7 +50,10 @@ Borders: 1px dividers · 1.5px controls. Shadows: `sm` resting card · `md` hove
 - **Button** — `primary | secondary | tertiary`, `sm 40 | md 48 | lg 56`, `block`. Hero EXPLORE = documented variant (fixed 125px, caps tracking, CTA shadow).
 - **IconButton** — `ghost | outline`, `sm` (40 visual / 44 hit) · `md` 44. Label required.
 - **ProductCard** — `product` (price + add) · `category` (description, opens listing). Whole card is clickable. Image ratio `--ratio-card` (231:206).
-- **SectionHeader**, **Badge** (`accent | secondary | sale`), **Price** (`sm | md | lg`, `compareAt` for discounts), **Difficulty** (`sm | md`), **Chip** (with count), **TextField** (label, icon, hint, error), **QuantitySelector**, **EmptyState** (`compact`), **Toast** (`useToast()`), **Panel** (drawer/dialog).
+- **Breadcrumbs** (`items: [{ label, to? }]`), **SectionHeader**, **Badge** (`accent | secondary | sale`), **Price** (`sm | md | lg`, `compareAt` for discounts), **Difficulty** (`sm | md`), **Chip** (with count), **TextField** (label, icon, hint, error), **QuantitySelector**, **EmptyState** (`compact`), **Toast** (`useToast()`), **Panel** (drawer/dialog).
 
 ## Breakpoints
 ≤1024 tablet (product grid 2-up) · ≤860 compact nav, PDP single column · ≤600 mobile (2-up grid, category cards stacked, steps as list).
+
+## Known accessibility gap
+White text on brand orange (`.btn--primary`, `.badge--accent`, cart count) is 2.7:1 — below WCAG AA. Kept as brand identity; fix options: deep-teal text on orange, or a darker orange fill. Storybook's a11y panel keeps flagging it.

@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+<div dir="rtl">
+
+# ספריית הרכיבים של POLY
+
+זהו המקור החזותי היחיד לכל רכיב משותף באתר. **כל סטורי מרנדר את רכיב האפליקציה האמיתי** מתוך `src/`, עם אותם קבצי CSS, טוקנים, פונטים וקונטקסטים (עגלה, טוסט) — אין עותקים ואין עיצוב ייעודי ל-Storybook.
+
+## איך משתמשים
+
+- **כיוון:** כפתור Direction בסרגל — `RTL · עברית` (ברירת מחדל) או `LTR`. משנה את `dir` של המסמך עצמו, כך שכל המאפיינים הלוגיים (inline-start/end), הגריד והאייקונים מתהפכים באמת.
+- **Viewport:** Mobile 390 / 360, Tablet 820, Desktop 1440.
+- **רקע:** cream (עמוד), white (משטח), deep teal (inverse).
+- **Controls / Actions:** כל prop מתועד ונשלט; קליקים נרשמים בלשונית Actions.
+- **נגישות:** לשונית Accessibility מריצה axe על כל סטורי.
+- **אינטראקציות:** סטוריז עם `play` (מקלדת, ולידציה, עגלה, דיאלוגים) רצים אוטומטית — לשונית Interactions.
+
+## מבנה
+
+| קטגוריה | תוכן |
+|---|---|
+| Foundations | צבעים, טיפוגרפיה, מרווחים, רדיוסים וקווים, צללים, אייקונים, נקודות שבירה ותנועה — נקראים ישירות מ-`src/styles/tokens.css` |
+| Layout | Container, Section + SectionHeader, PageHeader, Breadcrumbs, רשתות מוצרים |
+| Navigation | Header (דסקטופ / טאבלט / מובייל, תפריט פתוח), Logo, Footer |
+| Buttons & Actions | Button (primary / secondary / tertiary, גדלים, מצבים), IconButton |
+| Cards | ProductCard — product / category, תגיות, הנחה, מקרי קצה |
+| Forms & Inputs | TextField (טקסט, חיפוש, רמז, שגיאה, מושבת, ולידציה), QuantitySelector, Chip |
+| Feedback & Overlays | Panel (dialog / drawer), CartDrawer, SearchDialog, AccountDialog, Toast, EmptyState, מצב שגיאה |
+| Specialized | Badge, Price, Difficulty, Hero, Steps, FeaturedProducts, DifficultyCategories |
+| Pages | עמודים מלאים: בית, מוצרים, מוצר, איך זה עובד, צרו קשר, שירות, 404 |
+
+## הרצה
+
+```bash
+npm run storybook        # http://localhost:6006
+npm run build-storybook  # storybook-static/
+```
+
+רכיב חדש? קודם בדקו כאן אם כבר קיים. אם צריך מראה אחר — הוסיפו וריאנט מתועד לרכיב הקיים, לא רכיב חדש.
+
+</div>

@@ -1,0 +1,52 @@
+import Hero from './Hero.jsx';
+import Steps from './Steps.jsx';
+import FeaturedProducts from './FeaturedProducts.jsx';
+import DifficultyCategories from './DifficultyCategories.jsx';
+
+export default {
+  title: 'Specialized/Home sections',
+  component: Steps,
+  argTypes: {
+    title: { control: 'text', table: { type: { summary: 'string' }, defaultValue: { summary: "'רק 5 שלבים'" } } },
+    mobileTitle: { control: 'text', description: 'כותרת במובייל (שלב "בוחרים" מוסתר שם)', table: { type: { summary: 'string' }, defaultValue: { summary: "'4 שלבים'" } } },
+    detailed: { control: 'boolean', description: 'רשימה מלאה עם תיאורים (עמוד "איך זה עובד"), בלי אנימציה', table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } } },
+    headingLevel: { control: 'inline-radio', options: [2, 3], table: { type: { summary: '2 | 3' }, defaultValue: { summary: '2' } } },
+  },
+  parameters: {
+    layout: 'fullscreen',
+    docs: { description: { component: 'סקשנים מורכבים של דף הבית — אותם רכיבים בדיוק כמו באתר. שנו viewport כדי לראות את התנהגות המובייל.' } },
+  },
+};
+
+export const HeroStory = {
+  name: 'Hero',
+  parameters: { docs: { description: { story: 'תמונת ההירו המקורית (881×371 בדסקטופ, 2.37:1) עם CTA ‏EXPLORE (וריאנט Button: 125px, ריווח אותיות). במובייל — היחס המקורי וה-CTA מתחת.' } } },
+  render: () => <Hero />,
+};
+export const HeroMobile = { name: 'Hero · mobile', globals: { viewport: { value: 'mobile' } }, render: () => <Hero /> };
+
+export const StepsHome = {
+  name: 'Steps · home',
+  args: { title: 'רק 5 שלבים', mobileTitle: '4 שלבים', detailed: false, headingLevel: 2 },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'פאנל עם לשונית. אנימציית כניסה פעם אחת (IntersectionObserver): fade + 12px, ‏350ms, השהיה 120ms לפי מספר השלב (1 מימין → 5 משמאל). ' +
+          'מכבד prefers-reduced-motion. במובייל: רשת 2×2 של 4 שלבים.',
+      },
+    },
+  },
+  render: (args) => <Steps {...args} />,
+};
+export const StepsMobile = { name: 'Steps · home mobile (2×2)', globals: { viewport: { value: 'mobile' } }, render: () => <Steps /> };
+export const StepsDetailed = { name: 'Steps · detailed', render: () => <Steps title="חמשת השלבים" detailed /> };
+
+export const Featured = { name: 'FeaturedProducts', render: () => <FeaturedProducts /> };
+
+export const Categories = {
+  name: 'DifficultyCategories',
+  parameters: { docs: { description: { story: 'כרטיסי קטגוריה (ProductCard variant="category"). דסקטופ 3 בשורה; מובייל 2 + 1 ממורכז; לחיצה פותחת את רשימת המוצרים המסוננת.' } } },
+  render: () => <DifficultyCategories />,
+};
+export const CategoriesMobile = { name: 'DifficultyCategories · mobile', globals: { viewport: { value: 'mobile' } }, render: () => <DifficultyCategories /> };
