@@ -474,11 +474,25 @@
     padding: 0;
     background: none;
   }
+  /* swipe carousel inside the panel: two tiles visible, the next peeks in */
   .steps--compact .steps-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
     gap: var(--space-1);
     max-width: none;
-    margin-top: var(--space-3);
+    margin: var(--space-3) calc(-1 * var(--space-2)) 0;
+    padding-inline: var(--space-2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space-2);
+    scrollbar-width: none;
+  }
+  .steps--compact .steps-list::-webkit-scrollbar {
+    display: none;
+  }
+  .steps--compact .step {
+    flex: 0 0 calc((100% - var(--space-1)) / 2.3);
+    scroll-snap-align: start;
   }
   .steps--compact .step--choose {
     display: none;
@@ -586,6 +600,12 @@
   }
   .product-card--product .product-head {
     grid-column: 1 / -1;
+  }
+  .product-card--product .product-name {
+    font-size: 1.0625rem; /* 17 — a step up from 15 */
+  }
+  .product-card--product .price {
+    font-size: 1rem; /* 16 — a step up from 14 */
   }
   .product-card--product .difficulty {
     margin-bottom: 0;
