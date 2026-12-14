@@ -94,6 +94,9 @@ p {
 .center {
   text-align: center;
 }
+.show-sm {
+  display: none;
+}
 .text-secondary {
   color: var(--color-text-secondary);
 }
