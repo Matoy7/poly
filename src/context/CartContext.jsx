@@ -64,8 +64,8 @@ export function CartProvider({ children }) {
         dispatch({ type: 'add', id, qty });
         const p = findProduct(id);
         toast({
-          message: `${p ? p.name : 'המוצר'} נוסף לעגלה`,
-          action: { label: 'לעגלה', onClick: () => setOpen(true) },
+          message: `${p ? p.name : 'המוצר'} נוסף לסל`,
+          action: { label: 'לצפייה בסל', onClick: () => setOpen(true) },
         });
       },
       setQty: (id, qty) => dispatch({ type: 'set', id, qty }),

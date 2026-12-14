@@ -45,6 +45,9 @@
 .btn--primary:hover {
   background: var(--color-accent-hover);
 }
+.btn--primary:active:not(:disabled) {
+  background: var(--color-accent-active);
+}
 .btn--secondary {
   border: var(--border-width-control) solid var(--color-accent);
   color: var(--color-text);
@@ -75,6 +78,32 @@
 }
 .btn--tertiary:hover svg {
   transform: translateX(calc(-1 * var(--space-0-5)));
+}
+
+/* ───────── AddToCartButton (primary purchase action) ─────────
+   states: idle · .is-loading (aria-busy, clicks ignored) · .is-added (confirmation) */
+.btn--cart {
+  font-weight: var(--weight-bold);
+}
+.btn--cart svg {
+  flex: none;
+}
+.btn--cart.is-loading {
+  cursor: progress;
+  background: var(--color-accent-hover);
+}
+.btn--cart.is-added,
+.btn--cart.is-added:hover {
+  background: var(--color-success);
+  cursor: default;
+}
+.spinner {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  border-radius: var(--radius-pill);
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  animation: spin 0.7s linear infinite;
 }
 
 /* ───────── IconButton ─────────
@@ -298,6 +327,27 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+.product-card--product .product-body {
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--space-1);
+}
+.product-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+.product-cta {
+  position: relative;
+  z-index: 1; /* above the stretched card link */
+  margin-top: auto;
+}
+.product-card--product .difficulty {
+  margin-bottom: var(--space-1);
 }
 .product-desc {
   margin-top: calc(-1 * var(--space-0-5)); /* sits with its title; the gap separates it from the dots */

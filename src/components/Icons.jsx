@@ -71,6 +71,12 @@ export const PlusIcon = (p) => (
   </Base>
 );
 
+export const CheckIcon = (p) => (
+  <Base {...p}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </Base>
+);
+
 export const MinusIcon = (p) => (
   <Base {...p}>
     <path d="M5 12h14" />

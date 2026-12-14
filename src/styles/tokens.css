@@ -9,9 +9,11 @@
   --teal-900: #073b3e; /* deep teal — text, inverse surfaces */
   --teal-700: #076f70; /* AA-safe teal for text links on cream */
   --teal-600: #087f80; /* primary brand teal (hero, product backdrops) */
+  --teal-800: #014c4b; /* backdrop of the hero artwork (sampled from it) */
   --mint-200: #a9d8d4;
   --orange-500: #ff7417; /* brand accent (logo, CTAs) */
   --orange-600: #ec6409; /* hover */
+  --orange-650: #d65805; /* pressed */
   --orange-700: #b84e06; /* AA-safe orange for small text (4.7:1 on cream) */
   --cream-50: #fbf5ef; /* page background */
   --cream-100: #f7efe8; /* raised neutral surface */
@@ -29,12 +31,14 @@
   --color-surface-alt: var(--cream-100); /* panels, steps block */
   --color-surface-inverse: var(--teal-900); /* footer */
   --color-media: var(--teal-600); /* image placeholder / loading backdrop */
+  --color-hero-backdrop: var(--teal-800); /* extends the hero artwork (mobile logo band) */
 
   --color-brand: var(--teal-600); /* primary */
   --color-brand-strong: var(--teal-900);
   --color-secondary: var(--mint-200);
   --color-accent: var(--orange-500); /* CTAs and key accents only */
   --color-accent-hover: var(--orange-600);
+  --color-accent-active: var(--orange-650);
   --color-accent-text: var(--orange-700); /* orange used as small text */
   --color-accent-subtle: var(--orange-50); /* secondary actions & accent badge: tint, not solid */
 

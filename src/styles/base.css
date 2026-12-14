@@ -141,6 +141,11 @@ p {
     transform: translateY(var(--space-2));
   }
 }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 @keyframes bump {
   40% {
     transform: scale(1.35);

@@ -13,8 +13,8 @@ export default {
     docs: {
       description: {
         component:
-          'הכרטיס היחיד לכל מוצר ולכל קטגוריה. `product` — מחיר + הוספה לעגלה (טוסט + מונה בכותרת). ' +
-          '`category` — שורת תיאור, והכפתור פותח את הרשימה המסוננת. כל הכרטיס לחיץ (קישור השם נמתח על הכרטיס); כפתור הפעולה מעליו. ' +
+          'הכרטיס היחיד לכל מוצר ולכל קטגוריה. `product` — שם ↔ מחיר, רמת קושי, וכפתור "הוספה לסל" (AddToCartButton) מוצמד לתחתית — כל הכפתורים בשורה מיושרים. ' +
+          '`category` — שורת תיאור, וכפתור + עגול פותח את הרשימה המסוננת. כל הכרטיס לחיץ (קישור השם נמתח על הכרטיס); כפתורי הפעולה מעליו. ' +
           'יחס תמונה `--ratio-card` (231:206); רקע הטורקיז הוא גם מצב הטעינה.',
       },
     },
@@ -24,8 +24,8 @@ export default {
     variant: { control: 'inline-radio', options: ['product', 'category'], table: { type: { summary: "'product' | 'category'" }, defaultValue: { summary: 'product' } } },
     to: { control: 'text', description: 'יעד הקישור (ברירת מחדל `/product/:id`)', table: { type: { summary: 'string' } } },
     description: { control: 'text', description: 'שורת תיאור (קטגוריה)', table: { type: { summary: 'string' } } },
-    actionLabel: { control: 'text', description: 'שם נגיש לכפתור הפעולה (ברירת מחדל "הוספת … לעגלה")', table: { type: { summary: 'string' } } },
-    onAction: { description: 'מחליף את פעולת ברירת המחדל (הוספה לעגלה)', table: { type: { summary: '() => void' } } },
+    actionLabel: { control: 'text', description: 'קטגוריה: שם נגיש לכפתור +', table: { type: { summary: 'string' } } },
+    onAction: { description: 'קטגוריה: פעולת כפתור +', table: { type: { summary: '() => void' } } },
   },
   args: { product: 'bull', variant: 'product' },
 };
@@ -46,11 +46,12 @@ export const LongName = {
 
 export const AddToCart = {
   name: 'Interaction · add to cart',
-  parameters: { docs: { description: { story: 'play: לחיצה על + → טוסט "שור נוסף לעגלה" (קונטקסט העגלה והטוסט האמיתיים).' } } },
+  parameters: { docs: { description: { story: 'play: לחיצה על "הוספה לסל" → מצב טעינה → "נוסף לסל" + טוסט (קונטקסט העגלה והטוסט האמיתיים).' } } },
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await userEvent.click(c.getByRole('button', { name: 'הוספת שור לעגלה' }));
-    await expect(within(document.body).getByText('שור נוסף לעגלה')).toBeInTheDocument();
+    await userEvent.click(c.getByRole('button', { name: 'הוספה לסל: שור' }));
+    await expect(within(document.body).getByText('שור נוסף לסל')).toBeInTheDocument();
+    await expect(await c.findByText('נוסף לסל')).toBeInTheDocument();
   },
 };
 

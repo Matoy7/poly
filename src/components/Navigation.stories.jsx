@@ -45,7 +45,7 @@ export const MobileMenuOpen = {
 
 export const LogoStory = {
   name: 'Logo',
-  parameters: { layout: 'padded', docs: { description: { story: 'סימן המילה POLY (SVG, 346:100). `linked` עוטף בקישור לבית. בכותרת 97px, ב-footer 130px.' } } },
+  parameters: { layout: 'padded', docs: { description: { story: 'הלוגו הקומפקטי — שועל גיאומטרי + POLY (קובץ מקור, 1010:294). נקבע לפי גובה, object-fit: contain — לעולם לא מעוות. `linked` עוטף בקישור לבית. גובה: 40 בכותרת (32 מתחת ל-860), 56 ב-footer.' } } },
   render: () => (
     <div style={{ display: 'flex', gap: 32, alignItems: 'center' }}>
       <Logo className="header-logo" />

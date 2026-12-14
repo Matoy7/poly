@@ -1,9 +1,8 @@
 import { findProduct, products, difficultyLabel } from '../data/products.js';
 import ProductCard, { ProductImage } from '../components/ProductCard.jsx';
-import { useCart } from '../context/CartContext.jsx';
 import { DownloadIcon } from '../components/Icons.jsx';
 import Breadcrumbs from '../components/ui/Breadcrumbs.jsx';
-import Button from '../components/ui/Button.jsx';
+import AddToCartButton from '../components/ui/AddToCartButton.jsx';
 import Badge from '../components/ui/Badge.jsx';
 import Price from '../components/ui/Price.jsx';
 import Difficulty from '../components/ui/Difficulty.jsx';
@@ -12,7 +11,6 @@ import NotFound from './NotFound.jsx';
 
 export default function ProductPage({ id }) {
   const product = findProduct(id);
-  const { add } = useCart();
   if (!product) return <NotFound />;
   const others = products.filter((p) => p.id !== id).slice(0, 3);
 
@@ -60,9 +58,7 @@ export default function ProductPage({ id }) {
               <dd>PDF להדפסה ב-A4</dd>
             </div>
           </dl>
-          <Button size="lg" onClick={() => add(product.id)}>
-            הוספה לעגלה
-          </Button>
+          <AddToCartButton product={product} size="lg" />
           <p className="caption with-icon">
             <DownloadIcon size={16} /> קובץ PDF נשלח מיד לאחר התשלום
           </p>

@@ -35,9 +35,17 @@
   grid-area: logo;
   justify-self: start;
   display: inline-flex;
+  padding-block: var(--space-0-5); /* clear space around the mark */
+}
+/* Supplied logo (fox + wordmark, 1010:294): sized by height, never distorted */
+.logo {
+  display: block;
+  width: auto;
+  aspect-ratio: 1010 / 294;
+  object-fit: contain;
 }
 .header-logo {
-  width: 97px; /* wordmark is 346:100 — keeps the letters 28px tall */
+  height: var(--space-5); /* 40px → wordmark ≈ 23px tall */
 }
 .menu-toggle {
   grid-area: menu;
@@ -111,34 +119,51 @@
 .hero {
   margin-top: var(--space-1);
 }
-/* fixed 371px height on desktop: 881px-wide frame at 2.37:1, centered */
+/* Supplied artwork: animals left, open teal right. 1104px wide at 2.98:1 keeps the 371px height. */
 .hero-frame {
   position: relative;
-  width: min(881px, 77.3%);
+  width: min(1104px, 100%);
   margin-inline: auto;
-}
-.hero img {
-  width: 100%;
-  aspect-ratio: 881 / 371;
-  object-fit: cover;
-  object-position: 50% 63%;
+  overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--color-media);
+  background: var(--color-hero-backdrop);
   box-shadow: var(--shadow-sm);
 }
-/* Button variant over imagery: fixed 125px, centered under the "Cut. Fold. Glue." lockup */
-.hero-cta {
+.hero-bg img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1658 / 557;
+  object-fit: cover;
+}
+/* Logo + CTA in the open space. The artwork is physical (not reading-direction), so `right`. */
+.hero-brand {
   position: absolute;
-  left: 73.9%;
-  top: calc(73.8% + var(--space-1));
-  transform: translateX(-50%);
+  inset-block: 0;
+  right: 0;
+  width: 41%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.hero-brand > picture {
+  display: block;
+  width: min(360px, 78%); /* sized against the open area, leaving clear space on both sides */
+}
+.hero-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 605 / 270;
+  object-fit: contain;
+}
+/* Button variant over imagery: fixed 125px */
+.hero-cta {
   width: 125px;
   padding: 0;
   letter-spacing: var(--tracking-caps);
   box-shadow: var(--shadow-cta);
-}
-.hero-cta:active:not(:disabled) {
-  transform: translateX(-50%) translateY(1px);
 }
 
 /* ───────── Intro (home title group) ───────── */
@@ -246,7 +271,7 @@
   padding-block: var(--space-8) var(--space-6);
 }
 .footer-logo {
-  width: 130px;
+  height: var(--space-7); /* 56px */
 }
 .tagline {
   margin-top: var(--space-2);
@@ -326,7 +351,7 @@
     gap: var(--space-0-5);
   }
   .header-logo {
-    width: 89px;
+    height: var(--space-4); /* 32px at ≤860 */
   }
   .menu-toggle {
     display: inline-grid;
@@ -395,23 +420,24 @@
   .hero {
     margin-top: 0;
   }
+  /* Mobile hero: dedicated crop of the animals, logo re-placed on a band of the artwork's teal */
   .hero-frame {
-    width: 100%;
-  }
-  .hero img {
-    aspect-ratio: 2.15 / 1;
-    object-position: 50% 27%;
     border-radius: var(--radius-md);
   }
-  .hero-cta {
-    position: static;
-    transform: none;
-    display: flex;
-    margin: var(--space-2) auto 0;
-    min-height: var(--touch-min);
+  .hero-bg img {
+    aspect-ratio: 965 / 557;
   }
-  .hero-cta:active:not(:disabled) {
-    transform: translateY(1px);
+  .hero-brand {
+    position: static;
+    width: auto;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-2);
+  }
+  .hero-brand > picture {
+    width: min(240px, 66%);
+  }
+  .hero-cta {
+    min-height: var(--touch-min);
   }
 
   /* Steps become a vertical numbered list */
@@ -543,21 +569,9 @@
     display: none;
   }
 
-  /* Cards: title ↔ price share the top line, difficulty ↔ action share the bottom line */
-  .product-card--product .product-body {
-    align-items: stretch;
-  }
-  .product-card--product .product-text {
-    align-content: space-between;
-  }
-  .product-card--product .difficulty {
-    min-height: var(--control-sm); /* centres the dots on the + button */
-  }
-  .product-card--product .product-side {
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-1);
+  /* Cards: full-width purchase button keeps a 44px touch target */
+  .product-cta {
+    min-height: var(--touch-min);
   }
   .difficulty-label {
     display: none;

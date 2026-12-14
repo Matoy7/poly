@@ -97,7 +97,7 @@ export const IconButtons = {
     docs: {
       description: {
         story:
-          '`IconButton` — `ghost` (header, דיאלוגים) · `outline` (הוספה לעגלה בכרטיס). `sm` = 40 נראה עם אזור לחיצה 44; `md` = 44. ' +
+          '`IconButton` — `ghost` (header, דיאלוגים) · `outline` (+ בכרטיסי קטגוריה). `sm` = 40 נראה עם אזור לחיצה 44; `md` = 44. ' +
           '`label` חובה: הופך ל-aria-label ול-title.',
       },
     },

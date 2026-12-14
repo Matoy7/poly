@@ -1,10 +1,10 @@
 import { asset, href } from '../router.js';
-import { useCart } from '../context/CartContext.jsx';
 import { PlusIcon } from './Icons.jsx';
 import { IconButton } from './ui/Button.jsx';
 import Badge from './ui/Badge.jsx';
 import Price from './ui/Price.jsx';
 import Difficulty from './ui/Difficulty.jsx';
+import AddToCartButton from './ui/AddToCartButton.jsx';
 
 // Responsive widths: a light 602px file for cards/thumbnails, full resolution for large views.
 const CARD_SIZES = '(max-width: 600px) 50vw, (max-width: 1024px) 45vw, 300px';
@@ -37,16 +37,14 @@ export function ProductImage({ product, className = '', eager = false, sizes = C
 
 /**
  * ProductCard — the one card for every product and category tile.
- * variant 'product'  (default): price + add-to-cart.
- * variant 'category': description line; the action opens the linked listing.
- * The whole card is a link target (stretched name link); the action button sits above it.
+ * variant 'product'  (default): title + price, difficulty, AddToCartButton pinned to the bottom.
+ * variant 'category': description line; the round + action (`onAction`) opens the linked listing.
+ * The whole card is a link target (stretched name link); action buttons sit above it.
  */
 export default function ProductCard({ product, variant = 'product', to, description, onAction, actionLabel }) {
-  const { add } = useCart();
   const isProduct = variant === 'product';
   const link = to ?? `/product/${product.id}`;
-  const label = actionLabel ?? `הוספת ${product.name} לעגלה`;
-  const action = onAction ?? (() => add(product.id));
+  const label = actionLabel ?? product.name;
 
   return (
     <article className={`product-card product-card--${variant}`}>
@@ -54,23 +52,38 @@ export default function ProductCard({ product, variant = 'product', to, descript
         <ProductImage product={product} />
         {product.badge && <Badge tone={product.badge.tone}>{product.badge.label}</Badge>}
       </div>
-      <div className="product-body">
-        <div className="product-text">
-          <h3 className="product-name">
-            <a href={href(link)} className="card-link">
-              {product.name}
-            </a>
-          </h3>
-          {description && <p className="product-desc">{description}</p>}
-          <Difficulty level={product.difficulty} size={isProduct ? 'sm' : 'md'} showLabel={isProduct} />
+      {isProduct ? (
+        // product: title ↔ price, difficulty, then the purchase action pinned to the card bottom
+        <div className="product-body">
+          <div className="product-head">
+            <h3 className="product-name">
+              <a href={href(link)} className="card-link">
+                {product.name}
+              </a>
+            </h3>
+            <Price value={product.price} compareAt={product.compareAt} />
+          </div>
+          <Difficulty level={product.difficulty} size="sm" />
+          <AddToCartButton product={product} block className="product-cta" />
         </div>
-        <div className="product-side">
-          {isProduct && <Price value={product.price} compareAt={product.compareAt} />}
-          <IconButton variant="outline" size={isProduct ? 'sm' : 'md'} label={label} onClick={action}>
-            <PlusIcon size={18} />
-          </IconButton>
+      ) : (
+        <div className="product-body">
+          <div className="product-text">
+            <h3 className="product-name">
+              <a href={href(link)} className="card-link">
+                {product.name}
+              </a>
+            </h3>
+            {description && <p className="product-desc">{description}</p>}
+            <Difficulty level={product.difficulty} size="md" showLabel={false} />
+          </div>
+          <div className="product-side">
+            <IconButton variant="outline" size="md" label={label} onClick={onAction}>
+              <PlusIcon size={18} />
+            </IconButton>
+          </div>
         </div>
-      </div>
+      )}
     </article>
   );
 }
