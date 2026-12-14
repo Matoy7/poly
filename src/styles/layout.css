@@ -207,6 +207,26 @@
   font-weight: var(--weight-bold);
   line-height: var(--leading-snug);
 }
+/* Entrance (Steps.jsx): icon + label fade up together, in numbered order.
+   Delay comes from --order (the step number), not DOM position. Dividers/tiles stay static. */
+.steps--armed .step > * {
+  opacity: 0;
+  transform: translateY(var(--enter-distance));
+}
+.steps--in .step > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--duration-enter) var(--ease-out), transform var(--duration-enter) var(--ease-out);
+  transition-delay: calc((var(--order) - 1 - var(--order-offset, 0)) * var(--stagger));
+}
+@media (prefers-reduced-motion: reduce) {
+  .steps--armed .step > *,
+  .steps--in .step > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 .step-text {
   max-width: 22ch;
   font-size: var(--text-sm);
@@ -437,6 +457,9 @@
   }
   .steps--compact .step--choose {
     display: none;
+  }
+  .steps--compact {
+    --order-offset: 1;
   }
   .steps--compact .step {
     flex-direction: column;
