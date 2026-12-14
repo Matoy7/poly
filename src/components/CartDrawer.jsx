@@ -58,7 +58,7 @@ export default function CartDrawer() {
           {lines.map(({ product, qty }) => (
             <li key={product.id} className="cart-line">
               <a href={href(`/product/${product.id}`)} onClick={close} className="thumb">
-                <ProductImage product={product} />
+                <ProductImage product={product} sizes="80px" />
               </a>
               <div className="cart-info">
                 <a href={href(`/product/${product.id}`)} onClick={close} className="cart-name">

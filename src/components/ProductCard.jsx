@@ -6,16 +6,27 @@ import Badge from './ui/Badge.jsx';
 import Price from './ui/Price.jsx';
 import Difficulty from './ui/Difficulty.jsx';
 
-/** ProductImage — product photography; the teal media backdrop doubles as the loading state. */
-export function ProductImage({ product, className = '', eager = false }) {
+// Responsive widths: a light 602px file for cards/thumbnails, full resolution for large views.
+const CARD_SIZES = '(max-width: 600px) 50vw, (max-width: 1024px) 45vw, 300px';
+
+/**
+ * ProductImage — product photography; the teal media backdrop doubles as the loading state.
+ * `sizes` describes the rendered width so the browser picks the 602px or full-resolution file.
+ */
+export function ProductImage({ product, className = '', eager = false, sizes = CARD_SIZES }) {
+  const full = product.imageWidth ?? 1204;
   return (
     <picture>
-      <source type="image/webp" srcSet={asset(`${product.image}.webp`)} />
+      <source
+        type="image/webp"
+        srcSet={`${asset(`${product.image}-602.webp`)} 602w, ${asset(`${product.image}.webp`)} ${full}w`}
+        sizes={sizes}
+      />
       <img
         src={asset(`${product.image}.png`)}
         alt={product.alt ?? `פסל נייר Low-Poly — ${product.name}`}
-        width="602"
-        height="608"
+        width="1204"
+        height="1216"
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         className={className}

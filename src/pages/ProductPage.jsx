@@ -27,7 +27,7 @@ export default function ProductPage({ id }) {
       </nav>
       <section className="container product-detail">
         <div className="detail-media">
-          <ProductImage product={product} eager />
+          <ProductImage product={product} eager sizes="(max-width: 860px) 100vw, 560px" />
           {product.badge && <Badge tone={product.badge.tone}>{product.badge.label}</Badge>}
         </div>
         <div className="detail-info">

@@ -10,6 +10,7 @@ const CATEGORIES = [
     description: 'הרכבה פשוטה ומהירה',
     image: 'hedgehog',
     alt: 'קיפוד פוליגונלי מנייר',
+    imageWidth: 732,
   },
   {
     level: 2,
@@ -17,6 +18,7 @@ const CATEGORIES = [
     description: 'קצת עבודה והצלחתם',
     image: 'penguin',
     alt: 'פינגווין פוליגונלי מנייר',
+    imageWidth: 732,
   },
   {
     level: 3,
@@ -24,6 +26,7 @@ const CATEGORIES = [
     description: 'למי שאוהב אתגר',
     image: 'ballerina',
     alt: 'בלרינה פוליגונלית מנייר',
+    imageWidth: 732,
   },
 ];
 

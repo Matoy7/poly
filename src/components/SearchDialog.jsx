@@ -40,7 +40,7 @@ export default function SearchDialog({ open, onClose }) {
             <li key={p.id}>
               <a href={href(`/product/${p.id}`)} onClick={close}>
                 <span className="thumb">
-                  <ProductImage product={p} />
+                  <ProductImage product={p} sizes="56px" />
                 </span>
                 <span className="search-name">{p.name}</span>
                 <Price value={p.price} size="sm" />
