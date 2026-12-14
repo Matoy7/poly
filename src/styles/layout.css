@@ -577,12 +577,34 @@
     display: none;
   }
 
-  /* Cards: full-width purchase button keeps a 44px touch target */
-  .product-cta {
-    min-height: var(--touch-min);
+  /* Product card: name ↔ price row, then difficulty ↔ compact orange + button */
+  .product-card--product .product-body {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-1);
   }
-  .product-cta .btn-cart-label {
-    display: none; /* icon only on mobile cards; the aria-label names the product */
+  .product-card--product .product-head {
+    grid-column: 1 / -1;
+  }
+  .product-card--product .difficulty {
+    margin-bottom: 0;
+  }
+  .product-card--product .product-cta {
+    width: var(--touch-min);
+    min-height: var(--touch-min);
+    height: var(--touch-min);
+    padding: 0;
+    margin-top: 0;
+    border-radius: var(--radius-sm);
+  }
+  .product-card--product .product-cta .btn-cart-label,
+  .product-card--product .product-cta .btn-cart-icon {
+    display: none; /* the aria-label names the action and product */
+  }
+  .product-card--product .product-cta .btn-cart-plus {
+    display: block;
+    stroke-width: 2.25;
   }
   .difficulty-label {
     display: none;

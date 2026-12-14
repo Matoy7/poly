@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Button from './Button.jsx';
-import { CartIcon, CheckIcon } from '../Icons.jsx';
+import { CartIcon, CheckIcon, PlusIcon } from '../Icons.jsx';
 import { useCart } from '../../context/CartContext.jsx';
 
 const LOCK_MS = 450; // loading lock — absorbs double clicks/taps
@@ -10,7 +10,7 @@ const ADDED_MS = 1600; // confirmation state before returning to idle
  * AddToCartButton — the single purchase action (solid brand orange, cart icon, "הוספה לסל").
  * States: idle → loading (aria-busy, further clicks ignored) → added ("נוסף לסל", deep teal) → idle.
  * Adds through CartContext, so the header count and the toast update as everywhere else.
- * On mobile product cards the label is hidden (icon only); the aria-label keeps the name.
+ * On mobile product cards it becomes a compact orange square with + (label hidden; the aria-label keeps the name).
  * size: 'sm' (product cards) | 'lg' (product page). `block` = full width.
  */
 export default function AddToCartButton({ product, size = 'sm', block = false, className = '' }) {
@@ -56,7 +56,9 @@ export default function AddToCartButton({ product, size = 'sm', block = false, c
         </>
       ) : (
         <>
-          <CartIcon size={18} /> <span className="btn-cart-label">הוספה לסל</span>
+          <CartIcon size={18} className="btn-cart-icon" />
+          <PlusIcon size={22} className="btn-cart-plus" />
+          <span className="btn-cart-label">הוספה לסל</span>
         </>
       )}
     </Button>

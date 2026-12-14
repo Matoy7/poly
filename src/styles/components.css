@@ -82,6 +82,10 @@
 
 /* ───────── AddToCartButton (primary purchase action) ─────────
    states: idle · .is-loading (aria-busy, clicks ignored) · .is-added (confirmation) */
+/* + glyph is the mobile card variant only */
+.btn-cart-plus {
+  display: none;
+}
 .btn--cart {
   font-weight: var(--weight-bold);
 }
