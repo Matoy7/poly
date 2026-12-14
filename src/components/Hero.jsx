@@ -5,7 +5,7 @@ import Button from './ui/Button.jsx';
  * Hero — supplied background (animals on the left, open teal on the right) with the
  * supplied POLY logo as a separate element in that open space.
  * Desktop/tablet: one wide frame, logo + CTA on the right.
- * Mobile (≤600): the previous hero artwork (poly-hero, logo baked in) with EXPLORE below it.
+ * Mobile (≤600): the previous hero artwork (poly-hero, logo baked in) only — no CTA.
  */
 export default function Hero() {
   return (
