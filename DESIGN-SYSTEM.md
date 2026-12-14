@@ -21,21 +21,26 @@ Brand: teal `--color-brand` (#087F80), deep teal `--color-brand-strong` / `--col
 - Status: `--color-success`, `--color-warning`, `--color-error`.
 - No gradients.
 
-## Typography (Rubik, RTL)
-| Token | Size | Use |
-|---|---|---|
-| `--text-display` | 30→48 | home title |
-| `--text-h1` | 28→40 | page titles, product name on PDP |
-| `--text-h2-feature` | 26→36 | feature block heading (steps tab) |
-| `--text-h2` | 22→28 | section headings, PDP price |
-| `--text-h4` | 22 | step labels |
-| `--text-title` | 20 | category card titles, dialog titles, empty-state titles |
-| `--text-body-lg` | 18 | product titles, lead paragraphs, lg buttons |
-| `--text-body` | 16 | body, nav, md buttons |
-| `--text-sm` | 14 | secondary text, sm buttons, tertiary links |
-| `--text-caption` | 12 | badges, captions, meta |
+## Typography (Heebo + Inter, RTL)
+Font stack `'Inter', 'Heebo', …`: Inter renders Latin text and numerals; Inter has no Hebrew glyphs, so Hebrew falls through to Heebo. Sizes are role tokens; mobile (≤600px) values are set in `tokens.css`.
 
-Weights: 400 body · 500 UI labels · 600 buttons · 700 headings. Line heights: 1.2 headings · 1.4 UI · 1.6 body.
+| Token | Desktop | Mobile | Use |
+|---|---|---|---|
+| `--text-h1` | 32 | 25 | page titles, home title (800 on home only) |
+| `--text-h2` | 22 | 19 | section headings, steps title, product-page price |
+| `--text-h3` | 18 | 16 | dialog/panel titles, FAQ questions, tagline |
+| `--text-body-lg` | 17 | 15 | lead paragraphs, large buttons |
+| `--text-body` | 16 | 15 | body, buttons |
+| `--text-product` | 16 | 15 | product & category titles, step labels |
+| `--text-price` | 15 | 14 | card prices |
+| `--text-sm` | 14 | 13 | secondary text, descriptions |
+| `--text-nav` | 14 | 13 | navigation, footer links |
+| `--text-caption` | 13 | 12 | badges, meta, difficulty label |
+
+Weights: 400 body · 500 navigation & secondary labels · 600 buttons · 700 headings, product names, prices · 800 home title only. Line heights: 1.25 headings · 1.45 UI/card text · 1.65 body · 1.75 descriptions & footer. No negative tracking in Hebrew.
+
+## Action hierarchy
+Solid orange (`.btn--primary`) only for the primary action in a view. Secondary actions are outlined and hover to a light tint (`--color-accent-subtle`), never solid. The card "+" and the "מומלץ" badge use the same quiet tint. Text links use `--color-accent-text`.
 
 ## Spacing — 8-point grid
 `--space-1` 8 · `-2` 16 · `-3` 24 · `-4` 32 · `-5` 40 · `-6` 48 · `-7` 56 · `-8` 64 · `-10` 80 · `-12` 96. `--space-0-5` (4) for optical adjustments only.
@@ -50,10 +55,10 @@ Borders: 1px dividers · 1.5px controls. Shadows: `sm` resting card · `md` hove
 - **Button** — `primary | secondary | tertiary`, `sm 40 | md 48 | lg 56`, `block`. Hero EXPLORE = documented variant (fixed 125px, caps tracking, CTA shadow).
 - **IconButton** — `ghost | outline`, `sm` (40 visual / 44 hit) · `md` 44. Label required.
 - **ProductCard** — `product` (price + add) · `category` (description, opens listing). Whole card is clickable. Image ratio `--ratio-card` (231:206).
-- **Breadcrumbs** (`items: [{ label, to? }]`), **SectionHeader**, **Badge** (`accent | secondary | sale`), **Price** (`sm | md | lg`, `compareAt` for discounts), **Difficulty** (`sm | md`), **Chip** (with count), **TextField** (label, icon, hint, error), **QuantitySelector**, **EmptyState** (`compact`), **Toast** (`useToast()`), **Panel** (drawer/dialog).
+- **Breadcrumbs** (`items: [{ label, to? }]`), **SectionHeader**, **Badge** (`accent | secondary | sale`), **Price** (`sm | md | lg`, `compareAt` for discounts), **Difficulty** (`sm | md`; empty dots are outlined rings), **Chip** (with count), **TextField** (label, icon, hint, error), **QuantitySelector**, **EmptyState** (`compact`), **Toast** (`useToast()`), **Panel** (drawer/dialog).
 
 ## Breakpoints
 ≤1024 tablet (product grid 2-up) · ≤860 compact nav, PDP single column · ≤600 mobile (2-up grid, category cards stacked, steps as list).
 
 ## Known accessibility gap
-White text on brand orange (`.btn--primary`, `.badge--accent`, cart count) is 2.7:1 — below WCAG AA. Kept as brand identity; fix options: deep-teal text on orange, or a darker orange fill. Storybook's a11y panel keeps flagging it.
+White text on brand orange (`.btn--primary`, cart count) is 2.7:1 — below WCAG AA. Kept as brand identity; fix options: deep-teal text on orange, or a darker orange fill. Storybook's a11y panel keeps flagging it.

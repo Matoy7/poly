@@ -58,7 +58,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-min);
-  font-size: var(--text-body);
+  font-size: var(--text-nav);
   font-weight: var(--weight-medium);
   color: var(--color-text);
   transition: color var(--duration-fast) var(--ease);
@@ -147,11 +147,12 @@
   text-align: center;
 }
 .intro h1 {
-  font-size: var(--text-display);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-extrabold);
 }
 .intro p {
   margin-top: var(--space-1);
-  font-size: var(--text-lead);
+  font-size: var(--text-body-lg);
   color: var(--color-text-secondary);
 }
 
@@ -159,10 +160,9 @@
 .steps-panel {
   position: relative;
   margin-top: var(--space-2);
-  padding: 0 var(--space-3) var(--space-3);
+  padding: 0 var(--space-3) var(--space-4);
   background: var(--color-surface-alt);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
   text-align: center;
 }
 .steps-tab {
@@ -172,7 +172,7 @@
   padding: var(--space-1) var(--space-6) 0;
   background: var(--color-surface-alt);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  font-size: var(--text-h2-feature);
+  font-size: var(--text-h2);
 }
 .steps-list {
   list-style: none;
@@ -199,11 +199,11 @@
   border-inline-start: var(--border-width) solid var(--color-border);
 }
 .step-icon {
-  width: 72px;
-  height: 72px;
+  width: var(--space-8);
+  height: var(--space-8);
 }
 .step-label {
-  font-size: var(--text-h4);
+  font-size: var(--text-product);
   font-weight: var(--weight-bold);
   line-height: var(--leading-snug);
 }
@@ -230,6 +230,7 @@
 .step-text {
   max-width: 22ch;
   font-size: var(--text-sm);
+  line-height: var(--leading-snug);
   color: var(--color-text-secondary);
 }
 
@@ -249,7 +250,7 @@
 }
 .tagline {
   margin-top: var(--space-2);
-  font-size: var(--text-title);
+  font-size: var(--text-h3);
   font-weight: var(--weight-medium);
   text-align: right;
 }
@@ -257,11 +258,13 @@
   margin-top: var(--space-1);
   max-width: 30ch;
   font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
   color: var(--color-text-inverse-muted);
 }
 .footer-col h2 {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
   font-size: var(--text-sm);
+  line-height: var(--leading-snug);
   color: var(--color-accent);
 }
 .footer-col ul {
@@ -273,6 +276,8 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--control-sm);
+  font-size: var(--text-nav);
+  line-height: var(--leading-relaxed);
   color: var(--color-text-inverse-secondary);
   transition: color var(--duration-fast) var(--ease);
 }
@@ -352,8 +357,8 @@
   }
   .main-nav a {
     display: flex;
-    min-height: var(--space-7);
-    font-size: var(--text-body-lg);
+    min-height: var(--space-7); /* rows stay tall for touch */
+    font-size: var(--text-nav);
     border-bottom: var(--border-width) solid var(--color-border);
   }
   .main-nav a::after {
@@ -373,12 +378,9 @@
   .step {
     padding-inline: var(--space-1);
   }
-  .step-label {
-    font-size: var(--text-body-lg);
-  }
   .step-icon {
-    width: 56px;
-    height: 56px;
+    width: var(--space-7);
+    height: var(--space-7);
   }
 }
 
@@ -447,7 +449,6 @@
     margin-top: 0;
     padding: 0;
     background: none;
-    font-size: var(--text-h1);
   }
   .steps--compact .steps-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -472,11 +473,8 @@
     text-align: center;
   }
   .steps--compact .step-icon {
-    width: var(--space-8);
-    height: var(--space-8);
-  }
-  .steps--compact .step-label {
-    font-size: var(--text-h4);
+    width: var(--space-7);
+    height: var(--space-7);
   }
   .steps--detailed .step {
     display: grid;
@@ -522,9 +520,6 @@
     justify-items: center;
     gap: 0;
   }
-  .product-card--category .product-desc {
-    font-size: var(--text-sm);
-  }
   .product-card--category .difficulty {
     min-height: var(--touch-min);
     margin-top: var(--space-0-5);
@@ -548,20 +543,21 @@
     display: none;
   }
 
-  /* Cards: price and action stack at the inline end */
-  .product-body {
-    align-items: flex-end;
+  /* Cards: title ↔ price share the top line, difficulty ↔ action share the bottom line */
+  .product-card--product .product-body {
+    align-items: stretch;
   }
-  .product-card--product .product-name {
-    font-size: var(--text-body);
+  .product-card--product .product-text {
+    align-content: space-between;
   }
-  .product-card--product .price--md {
-    font-size: var(--text-body);
+  .product-card--product .difficulty {
+    min-height: var(--control-sm); /* centres the dots on the + button */
   }
   .product-card--product .product-side {
     flex-direction: column;
     align-items: flex-end;
-    gap: var(--space-0-5);
+    justify-content: space-between;
+    gap: var(--space-1);
   }
   .difficulty-label {
     display: none;

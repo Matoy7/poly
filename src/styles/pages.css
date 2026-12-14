@@ -13,6 +13,7 @@
 .page-sub {
   margin-top: var(--space-1);
   font-size: var(--text-body-lg);
+  line-height: var(--leading-body);
   color: var(--color-text-secondary);
 }
 .eyebrow {
@@ -98,6 +99,7 @@
   margin-top: var(--space-2);
   max-width: 48ch;
   font-size: var(--text-body-lg);
+  line-height: var(--leading-relaxed);
   color: var(--color-text-secondary);
 }
 .specs {
@@ -132,6 +134,7 @@
 }
 .prose-block p {
   margin-bottom: var(--space-2);
+  line-height: var(--leading-relaxed);
   color: var(--color-text-secondary);
 }
 .prose-block a:not(.btn) {
@@ -171,7 +174,7 @@ summary {
   min-height: var(--control-lg);
   cursor: pointer;
   list-style: none;
-  font-size: var(--text-body-lg);
+  font-size: var(--text-h3);
   font-weight: var(--weight-bold);
 }
 summary::-webkit-details-marker {
@@ -179,7 +182,7 @@ summary::-webkit-details-marker {
 }
 summary::after {
   content: '+';
-  font-size: var(--text-h3);
+  font-size: var(--text-h2);
   line-height: 1;
   color: var(--color-accent-text);
 }

@@ -15,7 +15,9 @@
   --orange-700: #b84e06; /* AA-safe orange for small text (4.7:1 on cream) */
   --cream-50: #fbf5ef; /* page background */
   --cream-100: #f7efe8; /* raised neutral surface */
-  --sand-200: #e4dcd4; /* inactive indicators, disabled fills */
+  --sand-200: #e4dcd4; /* disabled fills */
+  --sand-500: #958879; /* outline of inactive indicators (3.5:1 on white) */
+  --orange-50: #fff1e6; /* quiet accent surface */
   --grey-600: #606568;
   --grey-400: #8c9194;
   --red-700: #b3261e;
@@ -34,6 +36,7 @@
   --color-accent: var(--orange-500); /* CTAs and key accents only */
   --color-accent-hover: var(--orange-600);
   --color-accent-text: var(--orange-700); /* orange used as small text */
+  --color-accent-subtle: var(--orange-50); /* secondary actions & accent badge: tint, not solid */
 
   --color-text: var(--teal-900);
   --color-text-secondary: var(--grey-600); /* 5.4:1 on cream */
@@ -62,33 +65,36 @@
   --color-warning: var(--orange-700);
   --color-error: var(--red-700);
   --color-indicator-on: var(--orange-500); /* difficulty dots */
-  --color-indicator-off: var(--sand-200);
+  --color-indicator-off: var(--sand-500); /* drawn as an outline ring */
 
-  /* ── Typography ───────────────────────────────────────────── */
-  --font-sans: 'Rubik', 'Heebo', 'Assistant', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  /* ── Typography ─────────────────────────────────────────────
+     Heebo for Hebrew, Inter for Latin text and numerals: Inter has no Hebrew glyphs,
+     so Hebrew falls through to Heebo automatically — no per-element switching.
+     Sizes are role-based; mobile values (≤600px) are set in the media block below. */
+  --font-sans: 'Inter', 'Heebo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 
-  --text-caption: 0.75rem; /* 12 — badges, captions */
-  --text-sm: 0.875rem; /* 14 — secondary text, meta */
-  --text-body: 1rem; /* 16 — body, nav, controls */
-  --text-body-lg: 1.125rem; /* 18 — product titles, large body */
-  --text-title: 1.25rem; /* 20 — large card titles, dialog titles */
-  --text-h4: 1.375rem; /* 22 — step labels */
-  --text-lead: clamp(1rem, 0.9rem + 0.4vw, 1.25rem); /* 16→20 — intro subtitle */
-  --text-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); /* 20→24 */
-  --text-h2: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem); /* 22→28 — section headings */
-  --text-h2-feature: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem); /* 26→36 — feature block heading */
-  --text-h1: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem); /* 28→40 — page titles */
-  --text-display: clamp(1.875rem, 1.2rem + 2.2vw, 3rem); /* 30→48 — home title */
+  --text-h1: 2rem; /* 32 → 25 — page titles, home title */
+  --text-h2: 1.375rem; /* 22 → 19 — section headings, product-page price */
+  --text-h3: 1.125rem; /* 18 → 16 — dialog/panel titles, FAQ questions, tagline */
+  --text-body-lg: 1.0625rem; /* 17 → 15 — lead paragraphs, large buttons */
+  --text-body: 1rem; /* 16 → 15 — body, buttons */
+  --text-product: 1rem; /* 16 → 15 — product & category titles, step labels */
+  --text-price: 0.9375rem; /* 15 → 14 — card prices */
+  --text-sm: 0.875rem; /* 14 → 13 — secondary text, descriptions, small buttons */
+  --text-nav: 0.875rem; /* 14 → 13 — navigation, footer links */
+  --text-caption: 0.8125rem; /* 13 → 12 — badges, meta, difficulty label */
 
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
+  --weight-regular: 400; /* body */
+  --weight-medium: 500; /* navigation, secondary labels */
+  --weight-semibold: 600; /* buttons */
+  --weight-bold: 700; /* headings, product names, prices */
+  --weight-extrabold: 800; /* home title only (brand emphasis) */
 
-  --leading-tight: 1.2; /* headings */
-  --leading-snug: 1.4; /* labels, UI */
-  --leading-body: 1.6; /* paragraphs */
-  --tracking-heading: -0.01em;
+  --leading-tight: 1.25; /* headings */
+  --leading-snug: 1.45; /* labels, UI, card text */
+  --leading-body: 1.65; /* paragraphs */
+  --leading-relaxed: 1.75; /* descriptions, footer */
+  --tracking-heading: 0; /* no negative tracking in Hebrew */
   --tracking-caps: 0.14em; /* Latin uppercase labels (EXPLORE) */
 
   /* ── Spacing: 8-point grid (4px only for optical adjustments) ── */
@@ -162,5 +168,21 @@
 @media (max-width: 860px) {
   :root {
     --header-h: 64px;
+  }
+}
+
+/* Mobile type scale */
+@media (max-width: 600px) {
+  :root {
+    --text-h1: 1.5625rem; /* 25 */
+    --text-h2: 1.1875rem; /* 19 */
+    --text-h3: 1rem; /* 16 */
+    --text-body-lg: 0.9375rem; /* 15 */
+    --text-body: 0.9375rem; /* 15 */
+    --text-product: 0.9375rem; /* 15 */
+    --text-price: 0.875rem; /* 14 */
+    --text-sm: 0.8125rem; /* 13 */
+    --text-nav: 0.8125rem; /* 13 */
+    --text-caption: 0.75rem; /* 12 */
   }
 }

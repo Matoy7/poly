@@ -50,8 +50,8 @@
   color: var(--color-text);
 }
 .btn--secondary:hover {
-  background: var(--color-accent);
-  color: var(--color-text-on-accent);
+  background: var(--color-accent-subtle);
+  border-color: var(--color-accent-hover);
 }
 .btn--primary:disabled,
 .btn--secondary:disabled {
@@ -112,9 +112,9 @@
   border: var(--border-width-control) solid var(--color-border);
 }
 .icon-btn--outline:hover {
-  background: var(--color-accent);
+  background: var(--color-accent-subtle);
   border-color: var(--color-accent);
-  color: var(--color-text-on-accent);
+  color: var(--color-accent-text);
 }
 
 /* ───────── Section header ───────── */
@@ -140,11 +140,11 @@
   border-radius: var(--radius-pill);
   font-size: var(--text-caption);
   font-weight: var(--weight-medium);
-  line-height: var(--leading-body);
+  line-height: var(--leading-snug);
 }
 .badge--accent {
-  background: var(--color-accent);
-  color: var(--color-text-on-accent);
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-text);
 }
 .badge--secondary {
   background: var(--color-secondary);
@@ -178,7 +178,7 @@
   color: var(--color-text-secondary);
 }
 .price--md {
-  font-size: var(--text-body-lg);
+  font-size: var(--text-price);
 }
 .price--lg {
   font-size: var(--text-h2);
@@ -193,7 +193,8 @@
   align-items: center;
   gap: var(--space-1);
   font-size: var(--text-caption);
-  color: var(--color-text-muted);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
 }
 .dots {
   display: inline-flex;
@@ -201,10 +202,10 @@
   direction: rtl;
 }
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: var(--radius-pill);
-  background: var(--color-indicator-off);
+  box-shadow: inset 0 0 0 1.5px var(--color-indicator-off); /* empty = ring */
 }
 .difficulty--md .dot {
   width: 12px;
@@ -212,6 +213,7 @@
 }
 .dot.is-on {
   background: var(--color-indicator-on);
+  box-shadow: none;
 }
 
 /* ───────── Product grid ─────────
@@ -265,12 +267,13 @@
 }
 .product-text {
   display: grid;
-  gap: var(--space-0-5);
+  gap: var(--space-1);
   justify-items: start;
 }
 .product-name {
-  font-size: var(--text-body-lg);
+  font-size: var(--text-product);
   font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
 }
 /* whole card is clickable; the action button stays above the stretched link */
 .card-link::after {
@@ -297,17 +300,10 @@
   gap: var(--space-2);
 }
 .product-desc {
+  margin-top: calc(-1 * var(--space-0-5)); /* sits with its title; the gap separates it from the dots */
   font-size: var(--text-sm);
+  line-height: var(--leading-snug);
   color: var(--color-text-secondary);
-}
-.product-card--category .product-name {
-  font-size: var(--text-title);
-}
-.product-card--category .product-desc {
-  font-size: var(--text-body);
-}
-.product-card--category .difficulty {
-  margin-top: var(--space-0-5);
 }
 
 /* ───────── Chip (filters) ───────── */
@@ -431,13 +427,14 @@
   gap: var(--space-2);
   padding-block: var(--space-7);
   text-align: center;
+  line-height: var(--leading-body);
   color: var(--color-text-secondary);
 }
 .empty-state--compact {
   padding-block: var(--space-3);
 }
 .empty-state-title {
-  font-size: var(--text-title);
+  font-size: var(--text-h3);
   font-weight: var(--weight-bold);
   color: var(--color-text);
 }
@@ -541,7 +538,7 @@
   border-bottom: var(--border-width) solid var(--color-border);
 }
 .panel-head h2 {
-  font-size: var(--text-title);
+  font-size: var(--text-h3);
 }
 .panel-body {
   flex: 1;
@@ -590,7 +587,7 @@
   justify-items: start;
 }
 .cart-name {
-  font-size: var(--text-body-lg);
+  font-size: var(--text-product);
   font-weight: var(--weight-bold);
 }
 .cart-name:hover {
@@ -600,7 +597,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  font-size: var(--text-title);
+  font-size: var(--text-h3);
 }
 .search-results {
   list-style: none;
