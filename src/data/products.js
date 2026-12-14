@@ -7,7 +7,7 @@ export const products = [
     image: 'bull',
     difficulty: 3,
     badge: { label: 'מומלץ', tone: 'accent' },
-    price: 39,
+    price: 10,
     pieces: 64,
     size: '42 ס״מ',
     description:
@@ -20,7 +20,7 @@ export const products = [
     image: 'flamingo',
     difficulty: 2,
     badge: null,
-    price: 29,
+    price: 7,
     pieces: 38,
     size: '35 ס״מ',
     description:
@@ -33,7 +33,7 @@ export const products = [
     image: 'chameleon',
     difficulty: 2,
     badge: { label: 'חדש', tone: 'secondary' },
-    price: 32,
+    price: 8,
     pieces: 46,
     size: '28 ס״מ',
     description:
@@ -46,7 +46,7 @@ export const products = [
     image: 'fox',
     difficulty: 2,
     badge: null,
-    price: 29,
+    price: 7,
     pieces: 40,
     size: '30 ס״מ',
     description:
