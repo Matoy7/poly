@@ -39,10 +39,12 @@ export function ProductImage({ product, className = '', eager = false, sizes = C
  * ProductCard — the one card for every product and category tile.
  * variant 'product'  (default): title + price, difficulty, AddToCartButton pinned to the bottom.
  * variant 'category': description line; the round + action (`onAction`) opens the linked listing.
+ * `badge` overrides the product's own badge (e.g. the sale row).
  * The whole card is a link target (stretched name link); action buttons sit above it.
  */
-export default function ProductCard({ product, variant = 'product', to, description, onAction, actionLabel }) {
+export default function ProductCard({ product, variant = 'product', to, description, onAction, actionLabel, badge }) {
   const isProduct = variant === 'product';
+  const shownBadge = badge ?? product.badge; // a section can override the product's own badge
   const link = to ?? `/product/${product.id}`;
   const label = actionLabel ?? product.name;
 
@@ -50,7 +52,7 @@ export default function ProductCard({ product, variant = 'product', to, descript
     <article className={`product-card product-card--${variant}`}>
       <div className="product-media">
         <ProductImage product={product} />
-        {product.badge && <Badge tone={product.badge.tone}>{product.badge.label}</Badge>}
+        {shownBadge && <Badge tone={shownBadge.tone}>{shownBadge.label}</Badge>}
       </div>
       {isProduct ? (
         // product: title ↔ price, difficulty, then the purchase action pinned to the card bottom

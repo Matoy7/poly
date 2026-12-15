@@ -2,6 +2,7 @@ import Hero from './Hero.jsx';
 import Steps from './Steps.jsx';
 import FeaturedProducts from './FeaturedProducts.jsx';
 import TrustBar from './TrustBar.jsx';
+import SaleProducts from './SaleProducts.jsx';
 import DifficultyCategories from './DifficultyCategories.jsx';
 
 export default {
@@ -62,5 +63,13 @@ export const Trust = {
           'שורת אמינות אחרי "מודלים נבחרים": שלושה פריטים שווים — אייקון (טורקיז + כתום) מעל כותרת מודגשת ומשפט קצר, מפרידים אנכיים עדינים על רקע קרם. במובייל: אותם שלושה טורים, קומפקטיים, בלי גלילה.',
       },
     },
+  },
+};
+
+export const Sale = {
+  name: 'SaleProducts',
+  render: () => <SaleProducts />,
+  parameters: {
+    docs: { description: { story: 'שורת "מוצרים במבצע" אחרי שורת האמינות: ארבעה מודלים שלא מופיעים בשורת הנבחרים, עם תגית כתומה "במבצע" (Badge tone="sale"). 2×2 במובייל.' } },
   },
 };

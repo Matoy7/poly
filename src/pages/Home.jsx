@@ -1,6 +1,7 @@
 import Hero from '../components/Hero.jsx';
 import Steps from '../components/Steps.jsx';
 import FeaturedProducts from '../components/FeaturedProducts.jsx';
+import SaleProducts from '../components/SaleProducts.jsx';
 import TrustBar from '../components/TrustBar.jsx';
 import DifficultyCategories from '../components/DifficultyCategories.jsx';
 
@@ -14,6 +15,7 @@ export default function Home() {
       </section>
       <FeaturedProducts />
       <TrustBar />
+      <SaleProducts />
       <Steps />
       <DifficultyCategories />
     </>
