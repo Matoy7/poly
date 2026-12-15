@@ -727,7 +727,7 @@
 }
 .product-track-item {
   display: flex;
-  flex: 0 0 calc((100% - 2 * var(--space-3)) / 3);
+  flex: 0 0 calc((100% - 3 * var(--space-3)) / 4); /* 4 per view, matching the catalogue grid */
   scroll-snap-align: start;
 }
 .product-track-item > * {

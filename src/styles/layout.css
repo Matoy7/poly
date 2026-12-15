@@ -325,6 +325,9 @@
 
 /* ═════════ Tablet ≤1024 ═════════ */
 @media (max-width: 1024px) {
+  .product-track-item {
+    flex-basis: calc((100% - 2 * var(--space-3)) / 3);
+  }
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
