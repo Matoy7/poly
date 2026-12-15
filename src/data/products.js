@@ -130,6 +130,48 @@ export const products = [
     description:
       'גור שיצו מתוק בלבן וכתום-חול, עם קוקו קטן על הראש. המודל הקל בקולקציה — נקודת פתיחה מצוינת לבנייה ראשונה.',
   },
+  {
+    id: 'hedgehog',
+    name: 'קיפוד',
+    nameEn: 'Hedgehog',
+    image: 'hedgehog-product',
+    imageWidth: 732,
+    difficulty: 1,
+    badge: null,
+    price: 6,
+    pieces: 24,
+    size: '18 ס״מ',
+    description:
+      'קיפוד קטן עם קוצים בכתום-נחושת ופנים בגוון קרם. מעט חלקים ומבנה פשוט — מושלם לבנייה ראשונה, גם עם ילדים.',
+  },
+  {
+    id: 'penguin',
+    name: 'פינגווין',
+    nameEn: 'Penguin',
+    image: 'penguin-product',
+    imageWidth: 732,
+    difficulty: 2,
+    badge: null,
+    price: 7,
+    pieces: 34,
+    size: '27 ס״מ',
+    description:
+      'פינגווין מלכותי באפור-פחם ושמנת, עם צוואר כתום-זהוב. עומד זקוף ובטוח בעצמו — נראה טוב על כל מדף.',
+  },
+  {
+    id: 'ballerina',
+    name: 'רקדנית',
+    nameEn: 'Ballerina',
+    image: 'ballerina-product',
+    imageWidth: 732,
+    difficulty: 3,
+    badge: { label: 'חדש', tone: 'secondary' },
+    price: 9,
+    pieces: 62,
+    size: '36 ס״מ',
+    description:
+      'רקדנית בלט על בהונות, עם חצאית מתנפנפת וידיים פרושות, בגוון ברונזה חמים. פסל עדין ומאתגר עם הרבה תנועה.',
+  },
 ];
 
 export const difficultyLabel = ['', 'קל', 'בינוני', 'מאתגר'];
