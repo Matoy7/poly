@@ -323,6 +323,43 @@
   color: var(--color-accent);
 }
 
+/* ───────── Trust bar ───────── */
+.trust-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4) var(--space-2);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-lg);
+}
+.trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  text-align: center;
+}
+.trust-item + .trust-item {
+  border-inline-start: var(--border-width) solid var(--color-border);
+}
+.trust-icon {
+  width: var(--space-6);
+  height: var(--space-6);
+  margin-bottom: var(--space-0-5);
+}
+.trust-title {
+  font-size: var(--text-product);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+.trust-text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
+}
+
 /* ═════════ Tablet ≤1024 ═════════ */
 @media (max-width: 1024px) {
   .product-track-item {
@@ -595,6 +632,23 @@
   }
   .product-grid--related > :nth-child(n + 3) {
     display: none;
+  }
+
+  /* Trust bar on mobile: same three columns, tighter — no horizontal scroll */
+  .trust-list {
+    padding: var(--space-3) 0;
+    border-radius: var(--radius-md);
+  }
+  .trust-item {
+    gap: var(--space-0-5);
+    padding: 0 var(--space-1);
+  }
+  .trust-icon {
+    width: var(--space-5);
+    height: var(--space-5);
+  }
+  .trust-text {
+    font-size: var(--text-caption);
   }
 
   /* Featured on mobile: 2-col grid, one row shown, "עוד" reveals the rest; no arrows */

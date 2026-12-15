@@ -1,6 +1,7 @@
 import Hero from './Hero.jsx';
 import Steps from './Steps.jsx';
 import FeaturedProducts from './FeaturedProducts.jsx';
+import TrustBar from './TrustBar.jsx';
 import DifficultyCategories from './DifficultyCategories.jsx';
 
 export default {
@@ -50,3 +51,16 @@ export const Categories = {
   render: () => <DifficultyCategories />,
 };
 export const CategoriesMobile = { name: 'DifficultyCategories · mobile', globals: { viewport: { value: 'mobile' } }, render: () => <DifficultyCategories /> };
+
+export const Trust = {
+  name: 'TrustBar',
+  render: () => <TrustBar />,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'שורת אמינות אחרי "מודלים נבחרים": שלושה פריטים שווים — אייקון (טורקיז + כתום) מעל כותרת מודגשת ומשפט קצר, מפרידים אנכיים עדינים על רקע קרם. במובייל: אותם שלושה טורים, קומפקטיים, בלי גלילה.',
+      },
+    },
+  },
+};

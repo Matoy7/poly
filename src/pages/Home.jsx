@@ -1,6 +1,7 @@
 import Hero from '../components/Hero.jsx';
 import Steps from '../components/Steps.jsx';
 import FeaturedProducts from '../components/FeaturedProducts.jsx';
+import TrustBar from '../components/TrustBar.jsx';
 import DifficultyCategories from '../components/DifficultyCategories.jsx';
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
         <p>מודלים להרכבה עצמית מנייר. מדפיסים, גוזרים, מקפלים ויוצרים.</p>
       </section>
       <FeaturedProducts />
+      <TrustBar />
       <Steps />
       <DifficultyCategories />
     </>
