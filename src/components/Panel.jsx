@@ -51,7 +51,7 @@ export default function Panel({ open, onClose, title, variant = 'drawer', childr
         <div className="panel-head">
           <h2>{title}</h2>
           <IconButton label="סגירה" onClick={onClose}>
-            <CloseIcon />
+            <CloseIcon size="lg" />
           </IconButton>
         </div>
         <div className="panel-body">{children}</div>

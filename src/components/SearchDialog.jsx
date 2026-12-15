@@ -28,7 +28,7 @@ export default function SearchDialog({ open, onClose }) {
         type="search"
         label="חיפוש מודלים"
         hideLabel
-        icon={<SearchIcon size={20} />}
+        icon={<SearchIcon />}
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="חפשו מודל — שור, פלמינגו, שועל…"

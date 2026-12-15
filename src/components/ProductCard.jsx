@@ -81,7 +81,7 @@ export default function ProductCard({ product, variant = 'product', to, descript
           </div>
           <div className="product-side">
             <IconButton variant="outline" size="md" label={label} onClick={onAction}>
-              <PlusIcon size={18} />
+              <PlusIcon />
             </IconButton>
           </div>
         </div>

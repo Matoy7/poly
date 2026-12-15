@@ -1,124 +1,118 @@
-// One consistent UI icon set: 24px grid, 1.75 stroke, currentColor (dark teal by default).
-const Base = ({ children, size = 24, title, ...rest }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.75"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden={title ? undefined : true}
-    role={title ? 'img' : undefined}
-    {...rest}
-  >
-    {title && <title>{title}</title>}
-    {children}
-  </svg>
-);
+/**
+ * POLY icon system — the ONE place icons come from.
+ * Every UI icon is an official Lucide icon (lucide-react), wrapped with the house defaults:
+ *   size   16 sm · 20 md (default) · 24 lg · 32 xl  (ICON_SIZE)
+ *   stroke 1.8, absolute — the same rendered line weight at every size
+ *   color  currentColor → set by the surrounding component via --color-icon-* tokens
+ *   a11y   aria-hidden by default (the control carries the label); pass `title` for a standalone icon
+ *   RTL    `directional` icons are drawn for LTR and mirrored under dir="rtl" (.icon--dir)
+ * Social brand marks are the single documented exception — see BrandIcons.jsx.
+ */
+import {
+  ArrowRight,
+  BadgeCheck,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Droplet,
+  Headset,
+  LoaderCircle,
+  Menu,
+  Minus,
+  MousePointerClick,
+  Origami,
+  PencilRuler,
+  Plus,
+  Printer,
+  Scissors,
+  Search,
+  ShoppingCart,
+  Trash2,
+  UserRound,
+  X,
+} from 'lucide-react';
 
-export const CartIcon = (p) => (
-  <Base {...p}>
-    <path d="M2.5 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.4-1.1L20.5 8H6" />
-    <circle cx="9" cy="19.5" r="1.4" />
-    <circle cx="17" cy="19.5" r="1.4" />
-  </Base>
-);
+export const ICON_SIZE = { sm: 16, md: 20, lg: 24, xl: 32 };
+export const ICON_STROKE = 1.8;
 
-export const SearchIcon = (p) => (
-  <Base {...p}>
-    <circle cx="10.5" cy="10.5" r="6.5" />
-    <path d="M15.5 15.5 21 21" />
-  </Base>
-);
+function make(Lucide, lucideName, { directional = false, className: base = '' } = {}) {
+  function Icon({ size = 'md', title, className = '', ...rest }) {
+    const px = typeof size === 'number' ? size : ICON_SIZE[size];
+    const cls = ['icon', directional && 'icon--dir', base, className].filter(Boolean).join(' ');
+    return (
+      <Lucide
+        size={px}
+        strokeWidth={ICON_STROKE}
+        absoluteStrokeWidth
+        className={cls}
+        aria-hidden={title ? undefined : true}
+        role={title ? 'img' : undefined}
+        aria-label={title}
+        focusable="false"
+        {...rest}
+      />
+    );
+  }
+  Icon.displayName = lucideName;
+  Icon.lucide = lucideName;
+  Icon.directional = directional;
+  return Icon;
+}
 
-export const UserIcon = (p) => (
-  <Base {...p}>
-    <circle cx="12" cy="8" r="4" />
-    <path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" />
-  </Base>
-);
+/* ── Interface ─────────────────────────────────────────────── */
+export const CartIcon = make(ShoppingCart, 'ShoppingCart');
+export const SearchIcon = make(Search, 'Search');
+export const UserIcon = make(UserRound, 'UserRound');
+export const MenuIcon = make(Menu, 'Menu');
+export const CloseIcon = make(X, 'X');
+export const PlusIcon = make(Plus, 'Plus');
+export const MinusIcon = make(Minus, 'Minus');
+export const CheckIcon = make(Check, 'Check');
+export const TrashIcon = make(Trash2, 'Trash2');
+export const DownloadIcon = make(Download, 'Download');
+export const LoaderIcon = make(LoaderCircle, 'LoaderCircle', { className: 'icon--spin' });
 
-// Points toward the end of the reading direction in RTL (visually left).
-export const ArrowIcon = (p) => (
-  <Base {...p}>
-    <path d="M19 12H5M11 6l-6 6 6 6" />
-  </Base>
-);
+/* ── Direction (drawn pointing "forward" in LTR, mirrored in RTL) ── */
+export const ArrowForwardIcon = make(ArrowRight, 'ArrowRight', { directional: true });
+export const ChevronForwardIcon = make(ChevronRight, 'ChevronRight', { directional: true });
+export const ChevronBackIcon = make(ChevronLeft, 'ChevronLeft', { directional: true });
+export const ChevronDownIcon = make(ChevronDown, 'ChevronDown');
 
-export const ChevronIcon = (p) => (
-  <Base {...p}>
-    <path d="m14 6-6 6 6 6" />
-  </Base>
-);
+/* ── Feature (steps, trust bar) — shown at xl inside .feature-icon ── */
+export const ChooseIcon = make(MousePointerClick, 'MousePointerClick');
+export const PrintIcon = make(Printer, 'Printer');
+export const CutIcon = make(Scissors, 'Scissors');
+export const FoldIcon = make(Origami, 'Origami');
+export const GlueIcon = make(Droplet, 'Droplet');
+export const OriginalityIcon = make(PencilRuler, 'PencilRuler');
+export const QualityIcon = make(BadgeCheck, 'BadgeCheck');
+export const SupportIcon = make(Headset, 'Headset');
 
-export const MenuIcon = (p) => (
-  <Base {...p}>
-    <path d="M4 7h16M4 12h16M4 17h16" />
-  </Base>
-);
-
-export const CloseIcon = (p) => (
-  <Base {...p}>
-    <path d="M6 6l12 12M18 6 6 18" />
-  </Base>
-);
-
-export const PlusIcon = (p) => (
-  <Base {...p}>
-    <path d="M12 5v14M5 12h14" />
-  </Base>
-);
-
-export const CheckIcon = (p) => (
-  <Base {...p}>
-    <path d="m5 12.5 4.5 4.5L19 7.5" />
-  </Base>
-);
-
-export const MinusIcon = (p) => (
-  <Base {...p}>
-    <path d="M5 12h14" />
-  </Base>
-);
-
-export const TrashIcon = (p) => (
-  <Base {...p}>
-    <path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" />
-  </Base>
-);
-
-export const DownloadIcon = (p) => (
-  <Base {...p}>
-    <path d="M12 4v11M7 10l5 5 5-5M4 20h16" />
-  </Base>
-);
-
-export const InstagramIcon = (p) => (
-  <Base {...p}>
-    <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-    <circle cx="12" cy="12" r="4" />
-    <path d="M17 7h.01" />
-  </Base>
-);
-
-export const PinterestIcon = (p) => (
-  <Base {...p}>
-    <circle cx="12" cy="12" r="8.5" />
-    <path d="M11 9.5c.5-1.3 1.6-2 3-1.8 1.7.3 2.5 1.9 2 3.6-.5 1.8-2 2.8-3.5 2.4M12.2 10.5 10 20" />
-  </Base>
-);
-
-export const FacebookIcon = (p) => (
-  <Base {...p}>
-    <path d="M14.5 21v-8h2.7l.4-3.2h-3.1V8c0-.9.3-1.5 1.6-1.5h1.6V3.7A21 21 0 0 0 15.4 3.6c-2.4 0-4 1.4-4 4.1v2.1H8.7V13h2.7v8" />
-  </Base>
-);
-
-export const YoutubeIcon = (p) => (
-  <Base {...p}>
-    <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
-    <path d="m10 9.5 5 2.5-5 2.5z" />
-  </Base>
-);
+/** Registry — drives the Storybook catalogue (same components the app renders). */
+export const ICONS = [
+  { name: 'CartIcon', Icon: CartIcon, group: 'ממשק', usage: 'עגלה בכותרת, כפתור "הוספה לסל"' },
+  { name: 'SearchIcon', Icon: SearchIcon, group: 'ממשק', usage: 'חיפוש בכותרת ובשדה החיפוש' },
+  { name: 'UserIcon', Icon: UserIcon, group: 'ממשק', usage: 'החשבון שלי (כותרת, דסקטופ)' },
+  { name: 'MenuIcon', Icon: MenuIcon, group: 'ממשק', usage: 'פתיחת תפריט במובייל' },
+  { name: 'CloseIcon', Icon: CloseIcon, group: 'ממשק', usage: 'סגירת תפריט, מגירה, דיאלוג, טוסט' },
+  { name: 'PlusIcon', Icon: PlusIcon, group: 'ממשק', usage: 'הוספה: כרטיס מוצר במובייל, כמות, כרטיס קטגוריה' },
+  { name: 'MinusIcon', Icon: MinusIcon, group: 'ממשק', usage: 'הפחתת כמות' },
+  { name: 'CheckIcon', Icon: CheckIcon, group: 'ממשק', usage: 'מצב "נוסף לסל"' },
+  { name: 'TrashIcon', Icon: TrashIcon, group: 'ממשק', usage: 'הסרה מהסל' },
+  { name: 'DownloadIcon', Icon: DownloadIcon, group: 'ממשק', usage: 'הערת הורדת PDF (מוצר, סל)' },
+  { name: 'LoaderIcon', Icon: LoaderIcon, group: 'ממשק', usage: 'מצב טעינה (מסתובב)' },
+  { name: 'ArrowForwardIcon', Icon: ArrowForwardIcon, group: 'כיוון', usage: 'קישורי "לכל המוצרים"' },
+  { name: 'ChevronForwardIcon', Icon: ChevronForwardIcon, group: 'כיוון', usage: 'הבא בקרוסלה, מפריד פירורי לחם' },
+  { name: 'ChevronBackIcon', Icon: ChevronBackIcon, group: 'כיוון', usage: 'הקודם בקרוסלה' },
+  { name: 'ChevronDownIcon', Icon: ChevronDownIcon, group: 'כיוון', usage: 'כפתור "עוד" במובייל' },
+  { name: 'ChooseIcon', Icon: ChooseIcon, group: 'מאפיינים', usage: 'שלב 1 — בוחרים' },
+  { name: 'PrintIcon', Icon: PrintIcon, group: 'מאפיינים', usage: 'שלב 2 — מדפיסים' },
+  { name: 'CutIcon', Icon: CutIcon, group: 'מאפיינים', usage: 'שלב 3 — גוזרים' },
+  { name: 'FoldIcon', Icon: FoldIcon, group: 'מאפיינים', usage: 'שלב 4 — מקפלים' },
+  { name: 'GlueIcon', Icon: GlueIcon, group: 'מאפיינים', usage: 'שלב 5 — מדביקים' },
+  { name: 'OriginalityIcon', Icon: OriginalityIcon, group: 'מאפיינים', usage: 'שורת אמינות — מקוריות' },
+  { name: 'QualityIcon', Icon: QualityIcon, group: 'מאפיינים', usage: 'שורת אמינות — בקרת איכות' },
+  { name: 'SupportIcon', Icon: SupportIcon, group: 'מאפיינים', usage: 'שורת אמינות — אנחנו כאן' },
+];

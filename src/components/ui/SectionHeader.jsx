@@ -1,4 +1,4 @@
-import { ArrowIcon } from '../Icons.jsx';
+import { ArrowForwardIcon } from '../Icons.jsx';
 import Button from './Button.jsx';
 
 /**
@@ -16,7 +16,7 @@ export default function SectionHeader({ id, title, action, controls, as: Tag = '
         <div className="section-header-end">
           {action && (
             <Button variant="tertiary" to={action.to}>
-              {action.label} <ArrowIcon size={18} />
+              {action.label} <ArrowForwardIcon />
             </Button>
           )}
           {controls}

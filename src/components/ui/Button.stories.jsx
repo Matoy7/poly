@@ -1,6 +1,6 @@
 import { fn, userEvent, within, expect } from 'storybook/test';
 import Button, { IconButton } from './Button.jsx';
-import { ArrowIcon, CartIcon, CloseIcon, PlusIcon, SearchIcon, TrashIcon } from '../Icons.jsx';
+import { ArrowForwardIcon, CartIcon, CloseIcon, PlusIcon, SearchIcon, TrashIcon } from '../Icons.jsx';
 
 const row = { display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' };
 
@@ -38,7 +38,7 @@ export const Tertiary = {
   args: { variant: 'tertiary', to: '/products' },
   render: (args) => (
     <Button {...args}>
-      לכל המוצרים <ArrowIcon size={18} />
+      לכל המוצרים <ArrowForwardIcon />
     </Button>
   ),
 };
@@ -115,16 +115,16 @@ export const IconButtons = {
           <CloseIcon />
         </IconButton>
         <IconButton label="הסרה">
-          <TrashIcon size={20} />
+          <TrashIcon />
         </IconButton>
         <span style={{ color: 'var(--color-text-muted)', fontSize: 14 }}>ghost · md</span>
       </div>
       <div style={row}>
         <IconButton variant="outline" size="sm" label="הוספת שור לעגלה">
-          <PlusIcon size={18} />
+          <PlusIcon />
         </IconButton>
         <IconButton variant="outline" size="md" label="לדגמים ברמת מתקדמים">
-          <PlusIcon size={18} />
+          <PlusIcon />
         </IconButton>
         <span style={{ color: 'var(--color-text-muted)', fontSize: 14 }}>outline · sm / md</span>
       </div>
@@ -136,7 +136,7 @@ export const IconButtonPlayground = {
   name: 'IconButton playground',
   render: (args) => (
     <IconButton {...args}>
-      <PlusIcon size={18} />
+      <PlusIcon />
     </IconButton>
   ),
   args: { variant: 'outline', size: 'sm', label: 'הוספה לעגלה', onClick: fn() },

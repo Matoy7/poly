@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { href } from '../../router.js';
-import { ChevronIcon } from '../Icons.jsx';
+import { ChevronForwardIcon } from '../Icons.jsx';
 
 /**
  * Breadcrumbs — location trail for inner pages.
@@ -12,7 +12,7 @@ export default function Breadcrumbs({ items }) {
     <nav className="container crumbs" aria-label="פירורי לחם">
       {items.map((item, i) => (
         <Fragment key={item.label}>
-          {i > 0 && <ChevronIcon size={16} />}
+          {i > 0 && <ChevronForwardIcon size="sm" />}
           {item.to && i < items.length - 1 ? (
             <a href={href(item.to)}>{item.label}</a>
           ) : (

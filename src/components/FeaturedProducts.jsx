@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import ProductCard from './ProductCard.jsx';
 import SectionHeader from './ui/SectionHeader.jsx';
 import Button, { IconButton } from './ui/Button.jsx';
-import { ChevronIcon } from './Icons.jsx';
+import { ChevronBackIcon, ChevronDownIcon, ChevronForwardIcon } from './Icons.jsx';
 import { products } from '../data/products.js';
 
 const MOBILE_STEP = 2; // mobile: one row at a time, "עוד" reveals the next row
@@ -79,7 +79,7 @@ export default function FeaturedProducts() {
               onClick={() => step(-1)}
               disabled={edges.start}
             >
-              <ChevronIcon size={20} style={{ transform: 'scaleX(-1)' }} />
+              <ChevronBackIcon />
             </IconButton>
             <IconButton
               variant="outline"
@@ -89,7 +89,7 @@ export default function FeaturedProducts() {
               onClick={() => step(1)}
               disabled={edges.end}
             >
-              <ChevronIcon size={20} />
+              <ChevronForwardIcon />
             </IconButton>
           </div>
         )}
@@ -104,7 +104,7 @@ export default function FeaturedProducts() {
       {shown < products.length && (
         <div className="show-more">
           <Button variant="secondary" size="sm" onClick={showMore}>
-            עוד <ChevronIcon size={18} style={{ transform: 'rotate(-90deg)' }} />
+            עוד <ChevronDownIcon />
           </Button>
         </div>
       )}

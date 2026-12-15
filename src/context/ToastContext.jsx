@@ -39,7 +39,7 @@ export function ToastProvider({ children }) {
               </button>
             )}
             <button type="button" className="toast-close" aria-label="סגירה" onClick={() => setToast(null)}>
-              <CloseIcon size={18} />
+              <CloseIcon />
             </button>
           </div>
         )}

@@ -71,6 +71,12 @@
   --color-indicator-on: var(--orange-500); /* difficulty dots */
   --color-indicator-off: var(--sand-500); /* drawn as an outline ring */
 
+  --color-icon: currentColor; /* default: inherits the control's text color (deep teal) */
+  --color-icon-brand: var(--teal-600); /* feature icons */
+  --color-icon-muted: var(--color-text-secondary); /* secondary hints */
+  --color-icon-accent: var(--color-accent); /* selective accents only */
+  --color-icon-tile: var(--color-accent-subtle); /* soft orange disc behind feature icons */
+
   /* ── Typography ─────────────────────────────────────────────
      Heebo for Hebrew, Inter for Latin text and numerals: Inter has no Hebrew glyphs,
      so Hebrew falls through to Heebo automatically — no per-element switching.
@@ -141,8 +147,11 @@
   --control-md: 48px;
   --control-lg: 56px;
   --touch-min: 44px; /* minimum interactive hit area */
-  --icon-sm: 16px;
-  --icon-md: 24px;
+  /* Icons (Lucide, stroke 1.8 absolute) — see src/components/Icons.jsx */
+  --icon-sm: 16px; /* inline with small text */
+  --icon-md: 20px; /* default: inside buttons, controls */
+  --icon-lg: 24px; /* header & panel controls */
+  --icon-xl: 32px; /* feature icons (steps, trust bar) */
 
   --container: 1140px;
   --gutter: clamp(16px, 3vw, 32px);

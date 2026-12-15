@@ -1,13 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { asset } from '../router.js';
+import { ChooseIcon, CutIcon, FoldIcon, GlueIcon, PrintIcon } from './Icons.jsx';
 
 // `order` is the step's number — it drives both the visible numbering and the entrance sequence.
 export const STEPS = [
-  { id: 'choose', order: 1, icon: 'icon-choose.svg', label: 'בוחרים', text: 'בוחרים מודל מהקטלוג ומורידים את קובץ ה-PDF מיד אחרי הרכישה.' },
-  { id: 'print', order: 2, icon: 'icon-print.svg', label: 'מדפיסים', text: 'מדפיסים על נייר 160–220 גרם במדפסת ביתית רגילה, בגודל A4.' },
-  { id: 'cut', order: 3, icon: 'icon-cut.svg', label: 'גוזרים', text: 'גוזרים לאורך הקווים הרציפים. סכין יפנית וסרגל יעזרו בדיוק.' },
-  { id: 'fold', order: 4, icon: 'icon-fold.svg', label: 'מקפלים', text: 'מקפלים לאורך הקווים המקווקווים — פנימה או החוצה, לפי הסימון.' },
-  { id: 'glue', order: 5, icon: 'icon-glue.svg', label: 'מדביקים', text: 'מדביקים לשונית אחר לשונית לפי המספרים, עד שהפסל מתגלה.' },
+  { id: 'choose', order: 1, Icon: ChooseIcon, label: 'בוחרים', text: 'בוחרים מודל מהקטלוג ומורידים את קובץ ה-PDF מיד אחרי הרכישה.' },
+  { id: 'print', order: 2, Icon: PrintIcon, label: 'מדפיסים', text: 'מדפיסים על נייר 160–220 גרם במדפסת ביתית רגילה, בגודל A4.' },
+  { id: 'cut', order: 3, Icon: CutIcon, label: 'גוזרים', text: 'גוזרים לאורך הקווים הרציפים. סכין יפנית וסרגל יעזרו בדיוק.' },
+  { id: 'fold', order: 4, Icon: FoldIcon, label: 'מקפלים', text: 'מקפלים לאורך הקווים המקווקווים — פנימה או החוצה, לפי הסימון.' },
+  { id: 'glue', order: 5, Icon: GlueIcon, label: 'מדביקים', text: 'מדביקים לשונית אחר לשונית לפי המספרים, עד שהפסל מתגלה.' },
 ];
 
 const prefersReducedMotion = () =>
@@ -76,7 +76,9 @@ export default function Steps({ title = 'רק 5 שלבים', mobileTitle = '4 ש
         <ol className="steps-list">
           {STEPS.map((s) => (
             <li key={s.id} className={`step step--${s.id}`} style={{ '--order': s.order }}>
-              <img src={asset(s.icon)} alt="" width="64" height="64" className="step-icon" />
+              <span className="feature-icon step-icon">
+                <s.Icon size="xl" />
+              </span>
               <span className="step-label">
                 <span className="step-num" aria-hidden="true" /> {s.label}
               </span>

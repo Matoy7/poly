@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Button from './Button.jsx';
-import { CartIcon, CheckIcon, PlusIcon } from '../Icons.jsx';
+import { CartIcon, CheckIcon, LoaderIcon, PlusIcon } from '../Icons.jsx';
 import { useCart } from '../../context/CartContext.jsx';
 
 const LOCK_MS = 450; // loading lock — absorbs double clicks/taps
@@ -48,16 +48,16 @@ export default function AddToCartButton({ product, size = 'sm', block = false, c
     >
       {state === 'loading' ? (
         <>
-          <span className="spinner" aria-hidden="true" /> <span className="btn-cart-label">מוסיף…</span>
+          <LoaderIcon /> <span className="btn-cart-label">מוסיף…</span>
         </>
       ) : state === 'added' ? (
         <>
-          <CheckIcon size={18} /> <span className="btn-cart-label">נוסף לסל</span>
+          <CheckIcon /> <span className="btn-cart-label">נוסף לסל</span>
         </>
       ) : (
         <>
-          <CartIcon size={18} className="btn-cart-icon" />
-          <PlusIcon size={22} className="btn-cart-plus" />
+          <CartIcon className="btn-cart-icon" />
+          <PlusIcon size="lg" className="btn-cart-plus" />
           <span className="btn-cart-label">הוספה לסל</span>
         </>
       )}

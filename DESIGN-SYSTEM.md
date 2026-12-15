@@ -57,6 +57,23 @@ Borders: 1px dividers · 1.5px controls. Shadows: `sm` resting card · `md` hove
 - **ProductCard** — `product` (price + add) · `category` (description, opens listing). Whole card is clickable. Image ratio `--ratio-card` (231:206).
 - **Breadcrumbs** (`items: [{ label, to? }]`), **SectionHeader**, **Badge** (`accent | secondary | sale`), **Price** (`sm | md | lg`, `compareAt` for discounts), **Difficulty** (`sm | md`; empty dots are outlined rings), **Chip** (with count), **TextField** (label, icon, hint, error), **QuantitySelector**, **EmptyState** (`compact`), **Toast** (`useToast()`), **Panel** (drawer/dialog).
 
+## Icons
+
+One library: **Lucide** (`lucide-react`), imported only through `src/components/Icons.jsx`. That module wraps each Lucide icon with the house defaults and exports semantic names (`CartIcon`, `ChevronForwardIcon`, `PrintIcon`…) plus the `ICONS` registry, which the Storybook catalogue renders.
+
+| | |
+|---|---|
+| Sizes | `sm` 16 (inline with small text) · `md` 20 (default, inside buttons) · `lg` 24 (header & panel controls) · `xl` 32 (feature icons) — tokens `--icon-*` |
+| Stroke | 1.8px, absolute — the same line weight at every size |
+| Color | `currentColor` (deep teal text by default) · `--color-icon-brand` teal for feature icons · `--color-icon-accent` orange only selectively · semantic colors only for states |
+| Feature icons | `.feature-icon`: teal icon at 50% of a soft orange disc (`--color-icon-tile`); disc size set by context (steps 64/56/44, trust 56/48) |
+| RTL | Directional icons (`ArrowForwardIcon`, `ChevronForwardIcon`, `ChevronBackIcon`) are drawn for LTR and mirrored by `.icon--dir:dir(rtl)`; everything else never mirrors |
+| A11y | Icons are `aria-hidden`; icon-only controls are `IconButton` with a required `label` (≥44px hit area, hover/focus/disabled from the button) |
+| Loading | `LoaderIcon` (`LoaderCircle`, spinning) |
+
+**Exception:** the four social marks in the footer (Instagram, Pinterest, Facebook, YouTube) live in `src/components/BrandIcons.jsx`. Lucide removed brand logos in v1 (trademark policy), so they stay as local outlines on the same 24px grid and 1.8 stroke. Use them in the footer only.
+
+
 ## Breakpoints
 ≤1024 tablet (product grid 2-up) · ≤860 compact nav, PDP single column · ≤600 mobile (2-up grid, category cards stacked, steps as list).
 

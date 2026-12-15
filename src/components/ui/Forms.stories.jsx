@@ -42,7 +42,7 @@ export const Disabled = { args: { disabled: true, defaultValue: 'yotam@example.c
 export const Search = {
   name: 'Search input',
   args: { type: 'search', label: 'חיפוש מודלים', hideLabel: true, placeholder: 'חפשו מודל — שור, פלמינגו, שועל…', dir: undefined },
-  render: (args) => <TextField {...args} icon={<SearchIcon size={20} />} />,
+  render: (args) => <TextField {...args} icon={<SearchIcon />} />,
 };
 
 function ValidatedEmail() {

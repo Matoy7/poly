@@ -60,7 +60,7 @@ export default function ProductPage({ id }) {
           </dl>
           <AddToCartButton product={product} size="lg" />
           <p className="caption with-icon">
-            <DownloadIcon size={16} /> קובץ PDF נשלח מיד לאחר התשלום
+            <DownloadIcon size="sm" /> קובץ PDF נשלח מיד לאחר התשלום
           </p>
         </div>
       </section>

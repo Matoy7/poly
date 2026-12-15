@@ -345,8 +345,8 @@
   border-inline-start: var(--border-width) solid var(--color-border);
 }
 .trust-icon {
-  width: var(--space-6);
-  height: var(--space-6);
+  width: var(--space-7);
+  height: var(--space-7);
   margin-bottom: var(--space-0-5);
 }
 .trust-title {
@@ -644,8 +644,8 @@
     padding: 0 var(--space-1);
   }
   .trust-icon {
-    width: var(--space-5);
-    height: var(--space-5);
+    width: var(--space-6);
+    height: var(--space-6);
   }
   .trust-text {
     font-size: var(--text-caption);

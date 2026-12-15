@@ -35,7 +35,7 @@ export default function Header({ route, onSearch, onAccount }) {
           aria-controls="main-nav"
           onClick={() => setMenu((m) => !m)}
         >
-          {menu ? <CloseIcon /> : <MenuIcon />}
+          {menu ? <CloseIcon size="lg" /> : <MenuIcon size="lg" />}
         </IconButton>
 
         <Logo className="header-logo" />
@@ -61,13 +61,13 @@ export default function Header({ route, onSearch, onAccount }) {
 
         <div className="header-actions">
           <IconButton className="hide-sm" label="החשבון שלי" onClick={onAccount}>
-            <UserIcon />
+            <UserIcon size="lg" />
           </IconButton>
           <IconButton label="חיפוש" onClick={onSearch}>
-            <SearchIcon />
+            <SearchIcon size="lg" />
           </IconButton>
           <IconButton className="cart-btn" label={`עגלת קניות, ${count} פריטים`} onClick={() => setOpen(true)}>
-            <CartIcon />
+            <CartIcon size="lg" />
             {/* key restarts the bump animation whenever the count changes */}
             <span className="cart-count" key={count} aria-hidden="true">
               {count}

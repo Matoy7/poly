@@ -39,7 +39,7 @@ export default function CartDrawer() {
               מעבר לתשלום
             </Button>
             <p className="caption with-icon">
-              <DownloadIcon size={16} /> קבצי PDF להורדה מיידית לאחר התשלום
+              <DownloadIcon size="sm" /> קבצי PDF להורדה מיידית לאחר התשלום
             </p>
           </>
         )
@@ -72,7 +72,7 @@ export default function CartDrawer() {
                 />
               </div>
               <IconButton label={`הסרת ${product.name}`} onClick={() => remove(product.id)}>
-                <TrashIcon size={20} />
+                <TrashIcon />
               </IconButton>
             </li>
           ))}

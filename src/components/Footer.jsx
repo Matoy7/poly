@@ -1,7 +1,7 @@
 import Logo from './Logo.jsx';
 import { NAV } from './Header.jsx';
 import { href } from '../router.js';
-import { FacebookIcon, InstagramIcon, PinterestIcon, YoutubeIcon } from './Icons.jsx';
+import { FacebookIcon, InstagramIcon, PinterestIcon, YoutubeIcon } from './BrandIcons.jsx';
 
 const SUPPORT = [
   { path: '/support', label: 'שאלות נפוצות' },
